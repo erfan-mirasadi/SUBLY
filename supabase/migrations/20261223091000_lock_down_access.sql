@@ -28,7 +28,7 @@ grant execute on function public.is_admin() to authenticated, service_role;
 create table if not exists private.dropped_policies as
   select * from pg_policies
   where schemaname = 'public'
-     or (schemaname = 'storage' and tablename = 'objects' and cmd <> 'SELECT');
+     or (schemaname = 'storage' and tablename = 'objects');
 
 do $$
 declare
@@ -39,7 +39,7 @@ begin
   for item in
     select schemaname, tablename, policyname from pg_policies
     where schemaname = 'public'
-       or (schemaname = 'storage' and tablename = 'objects' and cmd <> 'SELECT')
+       or (schemaname = 'storage' and tablename = 'objects')
   loop
     execute format('drop policy %I on %I.%I', item.policyname, item.schemaname, item.tablename);
   end loop;

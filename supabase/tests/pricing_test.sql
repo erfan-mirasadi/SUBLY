@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(34);
+select plan(35);
 
 insert into currencies (name, price, checked_at) values ('USD', 200000, now()), ('TRY', 4000, now())
   on conflict (name) do update set price = excluded.price, checked_at = excluded.checked_at, manual_price = null;
@@ -96,6 +96,10 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 select is_empty('select * from "order"', 'a signed-in non-admin sees no orders');
 reset role;
+
+select is(
+  (select string_agg(policyname, ', ') from pg_policies where schemaname = 'storage' and tablename = 'objects'),
+  'Admins manage files', 'only admins can list, read or upload private files');
 
 select * from finish();
 rollback;

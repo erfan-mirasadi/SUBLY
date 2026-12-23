@@ -133,3 +133,6 @@ create table if not exists public.coupons (
   is_active boolean not null,
   user_id uuid references public.users (id)
 );
+
+create policy "Enable read access for all users" on storage.objects for select using (true);
+create policy "Enable add access for all users" on storage.objects for insert with check (true);
