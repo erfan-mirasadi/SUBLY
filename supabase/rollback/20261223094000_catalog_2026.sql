@@ -23,7 +23,8 @@ begin
     and not exists (select from public.product_entry where product_id = p.id)
     and not exists (select from public.coupons where product_id = p.id);
 
-  -- Parents come first, so a row deleted since then can be put back too.
+  -- Parents come first, so a row deleted since then can be put back too. Rows that never changed
+  -- are left alone: the old site shows plans in the order they are stored.
   foreach item in array array['category', 'company', 'product', 'product_entry', 'product_plans']
   loop
     select string_agg(quote_ident(column_name), ', ') into cols
@@ -38,7 +39,7 @@ begin
     );
     execute format(
       'update public.%1$I now set (%2$s) = (select %2$s from private.%3$I where id = now.id)
-         where id in (select id from private.%3$I)',
+         from private.%3$I old where old.id = now.id and to_jsonb(old) <> to_jsonb(now)',
       item, cols, item || '_before_2026'
     );
     execute format('drop table private.%I', item || '_before_2026');
