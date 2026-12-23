@@ -1,149 +1,75 @@
-"use client";
-
-import React from "react";
-import {
-  FaPhoneAlt,
-  FaClock,
-  FaEnvelope,
-  FaWhatsapp,
-  FaTelegramPlane,
-} from "react-icons/fa";
-import Link from "next/link";
+import { FaClock, FaPhoneAlt } from "react-icons/fa";
+import Breadcrumbs from "@/src/components/Breadcrumbs";
+import ContactLinks from "@/src/components/ContactLinks";
 import Section from "@/src/components/section/Section";
+import { contact } from "@/src/lib/site";
+
+export const metadata = {
+  title: "پشتیبانی و تماس",
+  description: "راه‌های تماس با پشتیبانی سابلی در تلگرام، واتساپ و تلفن، و پاسخ پرسش‌های رایج درباره خرید اشتراک.",
+  alternates: { canonical: "/support" },
+};
+
+const questions = [
+  {
+    question: "اشتراک روی حساب خودم فعال می‌شود؟",
+    answer:
+      "بله. سابلی حساب مشترک یا حساب آماده نمی‌فروشد. پیش از پرداخت بررسی می‌کنیم که فعال‌سازی روی حساب شما ممکن باشد.",
+  },
+  {
+    question: "قیمت چطور حساب می‌شود؟",
+    answer:
+      "قیمت سایت رسمی سرویس با نرخ آزاد ارز به تومان تبدیل می‌شود و کارمزد سابلی به آن اضافه می‌شود. مبلغ هنگام ثبت سفارش ثابت می‌ماند.",
+  },
+  {
+    question: "چرا بعضی محصولات فقط استعلام قیمت دارند؟",
+    answer:
+      "بعضی سرویس‌ها محدودیت کشور دارند یا قیمت رسمی‌شان تایید نشده است. برای این‌ها ابتدا شرایط حساب شما را بررسی می‌کنیم.",
+  },
+  {
+    question: "فعال‌سازی چقدر طول می‌کشد؟",
+    answer:
+      "سفارش‌ها دستی انجام می‌شوند و زمان ثابتی ندارند. زمان تقریبی را پیش از پرداخت به شما می‌گوییم.",
+  },
+  {
+    question: "رمز عبورم را باید بفرستم؟",
+    answer: "نه. هیچ‌وقت رمز عبور یا کد ورود حسابتان را برای ما یا دیگران نفرستید.",
+  },
+];
 
 export default function SupportPage() {
   return (
-    <Section
-      className="pt-[8rem] -mt-[5.25rem]"
-      crosses
-      crossesOffset="lg:translate-y-[5.25rem]"
-      customPaddings
-      id="support"
-    >
-      <div className="min-h-screen bg-gradient-to-b from-black via-[#0E0C15] to-gray-900 text-white p-6">
-        <div className="max-w-4xl mx-auto bg-[#0F0E18]/60 backdrop-blur-md rounded-2xl shadow-lg p-8 mt-12">
-          <header className="flex items-center justify-between mb-6">
-            <h1 className="text-3xl font-extrabold font-vazirmatn">
-              پشتیبانی سابلی
-            </h1>
-            <div className="text-right text-sm opacity-80">
-              <div className="flex items-center gap-2">
-                <FaClock /> <span>ساعت کاری: 08:00 - 20:00 (هر روز)</span>
-              </div>
-            </div>
-          </header>
+    <Section className="overflow-hidden" customPaddings>
+      <Breadcrumbs items={[{ title: "پشتیبانی", url: "/support" }]} />
+      <div className="mx-auto max-w-4xl px-5 py-10 font-vazirmatn md:px-10">
+        <h1 className="mb-8 text-3xl font-extrabold">پشتیبانی سابلی</h1>
 
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            <div className="space-y-6">
-              <p className="text-lg text-[#D6D4E0]">
-                تیم پشتیبانی ما همیشه در دسترس است تا به شما کمک کند. از طریق
-                تلفن، واتساپ، تلگرام یا ایمیل می‌توانید با ما تماس بگیرید.
-              </p>
+        <div className="grid gap-6 rounded-2xl border border-white/10 bg-[#0F0E18]/60 p-6 md:grid-cols-2 md:p-8">
+          <div className="space-y-5">
+            <p className="flex items-center gap-3 text-sm text-[#ADA8C3]">
+              <FaClock aria-hidden /> هر روز، ساعت ۸ تا ۲۰
+            </p>
+            <p className="flex items-center gap-3">
+              <FaPhoneAlt aria-hidden />
+              <a dir="ltr" href={`tel:${contact.supportPhone}`} className="text-lg font-bold">
+                {contact.supportPhoneLabel}
+              </a>
+            </p>
+          </div>
+          <div>
+            <h2 className="mb-3 text-sm text-[#ADA8C3]">پیام مستقیم</h2>
+            <ContactLinks slug="general" message="سلام، از سایت سابلی پیام می‌دهم." />
+          </div>
+        </div>
 
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-3">
-                  <span className="p-3 bg-white/10 rounded-full">
-                    <FaPhoneAlt />
-                  </span>
-                  <div>
-                    <div className="text-sm opacity-60">تلفن تماس</div>
-                    <a href="tel:+989121099103" className="text-lg font-bold">
-                      09121099103
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="p-3 bg-white/10 rounded-full">
-                    <FaWhatsapp />
-                  </span>
-                  <div>
-                    <div className="text-sm opacity-60">واتساپ</div>
-                    <a
-                      href="https://wa.me/00905073542097"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-lg font-bold"
-                    >
-                      پیام در واتساپ
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="p-3 bg-white/10 rounded-full">
-                    <FaTelegramPlane />
-                  </span>
-                  <div>
-                    <div className="text-sm opacity-60">تلگرام</div>
-                    <a
-                      href="https://t.me/+00905073542097"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-lg font-bold"
-                    >
-                      پیام در تلگرام
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="p-3 bg-white/10 rounded-full">
-                    <FaEnvelope />
-                  </span>
-                  <div>
-                    <div className="text-sm opacity-60">ایمیل</div>
-                    <a
-                      href="mailto:sably@support"
-                      className="text-lg font-bold"
-                    >
-                      sably@support
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white/5 rounded-xl p-6 flex flex-col items-center justify-center">
-              <h3 className="text-2xl font-bold mb-3">
-                ما اینجاییم تا کمک کنیم
-              </h3>
-              <p className="text-center opacity-75 mb-6">
-                پاسخ سریع، راه‌حل‌های عملی و همراهی تا حل کامل مشکل شما.
-              </p>
-
-              <div className="space-y-3 w-full">
-                <div className="p-4 bg-gradient-to-r from-pink-500/20 to-violet-500/20 rounded-lg text-center">
-                  <strong className="block">پشتیبانی</strong>
-                  <span className="block opacity-70">
-                    تیم ما در بازه اعلام شده فعال است اما همیشه تلاش می‌کنیم
-                    سریع پاسخ دهیم.
-                  </span>
-                </div>
-                <div className="p-4 bg-gradient-to-r from-green-500/10 to-blue-500/10 rounded-lg text-center">
-                  <strong className="block">پاسخ از طریق پیام‌رسان‌ها</strong>
-                  <span className="block opacity-70">
-                    در واتساپ یا تلگرام می‌توانید تصاویر و اسکرین‌شات ارسال
-                    کنید.
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <Link
-                  href="/"
-                  className="px-4 py-2 bg-white/10 rounded-lg hover:bg-white/20"
-                >
-                  بازگشت به صفحه اصلی
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* <footer className="mt-8 text-center opacity-70">
-            <p className="mb-2">همراه شما در مسیر خرید هوشمندانه</p>
-            <p className="text-sm">سوشال: @sably_support</p>
-          </footer> */}
+        <h2 className="mt-14 mb-6 text-2xl font-bold">پرسش‌های رایج</h2>
+        <div className="divide-y divide-white/10 rounded-2xl border border-white/10">
+          {questions.map(({ question, answer }) => (
+            <details key={question} className="group p-5">
+              <summary className="cursor-pointer font-medium marker:text-purple-400">{question}</summary>
+              <p className="mt-3 text-sm leading-7 text-[#ADA8C3]">{answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </Section>

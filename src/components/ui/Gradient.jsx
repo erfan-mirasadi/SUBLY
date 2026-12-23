@@ -9,8 +9,8 @@ function Gradient() {
         src={gradient}
         width={1417}
         height={1417}
-        alt="Gradient"
-        priority
+        sizes="640px"
+        alt=""
         style={{ width: "100%", height: "auto" }}
       />
     </div>

@@ -1,11 +1,13 @@
-// import Componies from "../compony/Componies";
-// import AllProducts from "../products/AllProducts";
+import CollectionList from "@/src/components/catalog/CollectionList";
+import { getCatalog } from "@/src/lib/catalog";
 
-export default function CategoryPage() {
-  return (
-    <div>
-      {/* <Componies />
-      <AllProducts /> */}
-    </div>
-  );
+export const metadata = {
+  title: "دسته‌بندی‌ها",
+  description: "اشتراک‌های دیجیتال سابلی بر اساس دسته: هوش مصنوعی، فیلم و سریال، موسیقی و شبکه‌های اجتماعی.",
+  alternates: { canonical: "/category" },
+};
+
+export default async function CategoryListPage() {
+  const { categories } = await getCatalog();
+  return <CollectionList title="دسته‌بندی‌ها" collections={categories} basePath="/category" />;
 }

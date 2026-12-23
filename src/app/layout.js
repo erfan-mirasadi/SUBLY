@@ -1,96 +1,66 @@
 import "./globals.css";
-import ClientProviders from "../components/ClientProviders";
-import NavBar from "../components/navBar/NavBar";
-import Footer from "../components/Footer";
-import NavItem from "../components/navBar/NavItem";
-import DropdownNavigator from "../components/navBar/DropdownNavigator";
-import { navigation } from "../lib/staticData";
+import { after } from "next/server";
+import { Space_Grotesk, Vazirmatn } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
-import { Vazirmatn } from "next/font/google";
+import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
+import NavBar from "../components/navBar/NavBar";
+import { refreshRatesInBackground } from "../lib/rates";
+import { SITE_NAME, SITE_URL } from "../lib/site";
 
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
+const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazir" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
+
+const description =
+  "خرید اشتراک ChatGPT، Claude، Gemini، اسپاتیفای، یوتیوب پرمیوم و نتفلیکس روی حساب شخصی خودتان، با قیمت تومانی بر پایه نرخ روز.";
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXTAUTH_URL || "https://sably.ir"),
-  title: "سابلی",
-  applicationName: "سابلی",
-  description: "پلتفرم مدیریت اشتراک‌های دیجیتال",
-  keywords: [
-    "اشتراک دیجیتال",
-    "سابلی",
-    "خرید اشتراک",
-    "Apple Music",
-    "Spotify",
-    "YouTube",
-  ],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "سابلی | خرید اشتراک سرویس‌های دیجیتال",
+    template: "%s | سابلی",
+  },
+  description,
+  applicationName: SITE_NAME,
   manifest: "/manifest.json",
-  icons: {
-    icon: "/hero/logo1.png",
-    shortcut: "/hero/logo1.png",
-    apple: "/hero/logo1.png",
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "سابلی",
-  },
-  formatDetection: {
-    telephone: false,
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
+  appleWebApp: { capable: true, statusBarStyle: "default", title: SITE_NAME },
+  formatDetection: { telephone: false },
   openGraph: {
-    title: "سابلی",
-    description: "پلتفرم مدیریت اشتراک‌های دیجیتال",
-    images: [
-      { url: "/hero/logo1.png", width: 1024, height: 1024, alt: "سابلی" },
-    ],
     locale: "fa_IR",
-    siteName: "سابلی",
+    siteName: SITE_NAME,
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "سابلی",
-    description: "پلتفرم مدیریت اشتراک‌های دیجیتال",
-    images: ["/hero/logo1.png"],
-  },
+  twitter: { card: "summary_large_image" },
 };
 
+export const viewport = { themeColor: "#0e0c15" };
+
+// Pages are regenerated at most every five minutes, and that is also when a rate older than half
+// an hour gets refreshed. No visitor waits for it, and it needs no paid cron job.
+export const revalidate = 300;
+
 export default function RootLayout({ children }) {
+  after(refreshRatesInBackground);
+
   return (
-    <html dir="rtl" lang="fa">
-      <body
-        className={`${vazirmatn.className} flex justify-start flex-col min-h-screen`}
-        cz-shortcut-listen="true"
-        suppressHydrationWarning
-      >
-        <ClientProviders>
-          <NavBar>
-            {navigation.map((item) =>
-              item.isDropDown ? (
-                <DropdownNavigator key={item.id} item={item}>
-                  {item.title}
-                </DropdownNavigator>
-              ) : (
-                <NavItem key={item.id} item={item}>
-                  {item.title}
-                </NavItem>
-              )
-            )}
-          </NavBar>
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <Toaster />
-        </ClientProviders>
+    <html dir="rtl" lang="fa" className={`${vazirmatn.variable} ${spaceGrotesk.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <NavBar />
+        <main className="flex-1 pt-[4.75rem] lg:pt-[5.25rem]">{children}</main>
+        <Footer />
+        <Toaster theme="dark" position="top-center" dir="rtl" className="font-vazirmatn" />
+        <Analytics />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: SITE_NAME,
+            alternateName: "Sably",
+            url: SITE_URL,
+            logo: `${SITE_URL}/hero/logo1.png`,
+          }}
+        />
       </body>
     </html>
   );

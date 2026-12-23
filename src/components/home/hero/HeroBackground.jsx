@@ -11,8 +11,8 @@ export default function HeroBackground({ parallaxRef }) {
           className="w-full"
           width={1440}
           height={1800}
-          alt="hero background"
-          priority
+          sizes="640px"
+          alt=""
         />
       </div>
       <BackgroundCircles parallaxRef={parallaxRef} />

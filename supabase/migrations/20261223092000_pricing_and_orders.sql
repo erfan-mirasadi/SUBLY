@@ -27,7 +27,7 @@ create table public.pricing_settings (
   min_profit_toman numeric(14, 0) not null default 0 check (min_profit_toman >= 0),
   rounding_toman integer not null default 10000 check (rounding_toman > 0),
   max_rate_age_hours integer not null default 12 check (max_rate_age_hours > 0),
-  max_rate_change_pct numeric(6, 2) not null default 8 check (max_rate_change_pct > 0),
+  max_rate_change_pct numeric(6, 2) not null default 7 check (max_rate_change_pct > 0),
   payment_enabled boolean not null default false,
   payment_instructions text,
   updated_at timestamptz not null default now(),
@@ -219,7 +219,8 @@ begin
      label, currency, official_price, exchange_rate, cost_toman)
   select
     v_order_id, plan_id, 1, selling_price, 0, selling_price,
-    concat_ws(' - ', trim(product_title), trim(model), months || ' ماهه'),
+    concat_ws('، ', trim(product_title), trim(model),
+      case months when 1 then 'ماهانه' when 12 then 'سالانه' else 'دوره ' || months || ' ماهه' end),
     currency, official_price, rate, cost_toman
   from public.plan_pricing
   where plan_id = any (p_plan_ids);

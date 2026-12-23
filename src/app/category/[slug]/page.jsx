@@ -1,27 +1,39 @@
-import Categories from "../../company/Categories";
-import ProductSection from "../../company/ProductSection";
-import Section from "@/src/components/section/Section";
-import {
-  getCategoryQuery,
-  getProductByCategoryQuery,
-} from "@/src/hooks/query/category";
+import { notFound } from "next/navigation";
+import CollectionPage from "@/src/components/catalog/CollectionPage";
+import { getCatalog } from "@/src/lib/catalog";
+
+export async function generateStaticParams() {
+  const { categories } = await getCatalog();
+  return categories.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const { categories, products } = await getCatalog();
+  const category = categories.find((item) => item.slug === slug);
+  if (!category) return {};
+
+  const names = products
+    .filter((product) => product.categoryId === category.id)
+    .map((product) => product.name);
+  return {
+    title: `خرید اشتراک ${category.title.trim()}`,
+    description: `خرید اشتراک ${names.join("، ")} روی حساب شخصی خودتان، با قیمت تومانی یا استعلام قیمت در سابلی.`,
+    alternates: { canonical: `/category/${slug}` },
+  };
+}
 
 export default async function CategoryPage({ params }) {
   const { slug } = await params;
-  const category = await getCategoryQuery();
-  const matchedCategory = category?.find((c) => c.slug === slug);
-  const productData = await getProductByCategoryQuery(matchedCategory.id);
+  const { categories, products } = await getCatalog();
+  const category = categories.find((item) => item.slug === slug);
+  if (!category) notFound();
 
   return (
-    <Section
-      className="overflow-hidden lg:pt-0 pt-[6rem] lg:translate-y-[5.25rem] -mt-[5.25rem]"
-      id="roadmap"
-      crosses
-      crossesOffset="lg:translate-y-[5.25rem]"
-      customPaddings
-    >
-      <Categories item={matchedCategory} />
-      <ProductSection item={productData} />
-    </Section>
+    <CollectionPage
+      collection={category}
+      products={products.filter((product) => product.categoryId === category.id)}
+      url={`/category/${slug}`}
+    />
   );
 }

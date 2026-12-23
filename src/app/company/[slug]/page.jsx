@@ -1,27 +1,39 @@
-import Categories from "../Categories";
-import ProductSection from "../ProductSection";
-import Section from "@/src/components/section/Section";
-import {
-  getCompanyQuery,
-  getProductByCompanyQuery,
-} from "@/src/hooks/query/company";
+import { notFound } from "next/navigation";
+import CollectionPage from "@/src/components/catalog/CollectionPage";
+import { getCatalog } from "@/src/lib/catalog";
 
-export default async function ComponyPage({ params }) {
+export async function generateStaticParams() {
+  const { companies } = await getCatalog();
+  return companies.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const company = await getCompanyQuery();
-  const matchedCompany = company?.find((c) => c.slug === slug);
-  const productData = await getProductByCompanyQuery(matchedCompany.id);
+  const { companies, products } = await getCatalog();
+  const company = companies.find((item) => item.slug === slug);
+  if (!company) return {};
+
+  const names = products
+    .filter((product) => product.companyId === company.id)
+    .map((product) => product.name);
+  return {
+    title: `خرید اشتراک ${company.title.trim()}`,
+    description: `خرید اشتراک ${names.join("، ")} روی حساب شخصی خودتان، با قیمت تومانی یا استعلام قیمت در سابلی.`,
+    alternates: { canonical: `/company/${slug}` },
+  };
+}
+
+export default async function CompanyPage({ params }) {
+  const { slug } = await params;
+  const { companies, products } = await getCatalog();
+  const company = companies.find((item) => item.slug === slug);
+  if (!company) notFound();
 
   return (
-    <Section
-      className="overflow-hidden lg:pt-0 pt-[6rem] lg:translate-y-[5.25rem] -mt-[5.25rem]"
-      id="roadmap"
-      crosses
-      crossesOffset="lg:translate-y-[5.25rem]"
-      customPaddings
-    >
-      <Categories item={matchedCompany} />
-      <ProductSection item={productData} />
-    </Section>
+    <CollectionPage
+      collection={company}
+      products={products.filter((product) => product.companyId === company.id)}
+      url={`/company/${slug}`}
+    />
   );
 }

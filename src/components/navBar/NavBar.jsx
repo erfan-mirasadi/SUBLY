@@ -1,47 +1,53 @@
 import Link from "next/link";
 import Image from "next/image";
-import CartIcon from "./CartIcon";
+import Cart from "../cart/Cart";
+import DropdownNavigator from "./DropdownNavigator";
 import Menu from "./Menu";
-import NavbarContainer from "./NavbarContainer";
-import AuthButton from "./AuthButton";
-import SignoutButton from "./SignoutButton";
+import NavItem from "./NavItem";
 import SearchBar from "./SearchBar";
+import { getCatalog } from "@/src/lib/catalog";
+import { navigation } from "@/src/lib/site";
 
-export default function NavBar({ children }) {
+const toLinks = (path, items) =>
+  items.map(({ id, slug, title }) => ({ id, title: title.trim(), url: `/${path}/${slug}` }));
+
+export default async function NavBar() {
+  const { products, categories, companies } = await getCatalog();
+  const searchItems = products.map(({ slug, title }) => ({ slug, title }));
+  const items = navigation.map((item) =>
+    item.menu
+      ? { ...item, links: toLinks(item.menu, item.menu === "category" ? categories : companies) }
+      : item
+  );
+
   return (
-    <NavbarContainer>
-      <div className=" flex w-full justify-between items-center px-5 py-5 lg:px-8 xl:px-10 max-w-[1440px] !mx-auto z-20">
-        <Menu />
-        <Link
-          href="/"
-          className="flex justify-center font-grotesk font-bold text-2xl scale-210 items-center md:justify-start ml-[2px]"
-        >
+    <header className="fixed top-0 left-0 z-50 w-full border-b border-[#252134] bg-[#0E0C15]/90 backdrop-blur-xs">
+      <div className="relative mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 lg:px-8 xl:px-10">
+        <Menu items={items} />
+        <Link href="/" className="flex shrink-0 scale-210 items-center md:max-lg:origin-right">
           <Image
             src="/hero/logo1.png"
-            alt="SABLY logo"
-            width={600}
-            height={600}
+            alt="سابلی"
+            width={96}
+            height={64}
             className="h-8 w-12"
             priority
           />
         </Link>
-        <div className="items-center gap-4 text-xs font-grotesk hidden md:flex">
-          {children}
-        </div>
-        <div className="flex items-center justify-end md:items-center gap-4 text-xs font-grotesk z-30 relative">
-          <CartIcon />
-          <div className="bg-conic-gradient hidden p-[1px] md:flex justify-center items-center cursor-pointer hover:scale-105 transition-all duration-300 rounded-lg">
-            <AuthButton />
-          </div>
-          <div className="hidden md:flex">
-            <SearchBar />
-          </div>
-          {/* Only show SignoutButton on desktop (md and up) */}
-          <div className="hidden md:block">
-            <SignoutButton />
-          </div>
+        <nav aria-label="منوی اصلی" className="hidden items-center md:flex">
+          {items.map((item) =>
+            item.links ? (
+              <DropdownNavigator key={item.id} item={item} />
+            ) : (
+              <NavItem key={item.id} item={item} />
+            )
+          )}
+        </nav>
+        <div className="flex items-center gap-2">
+          <Cart />
+          <SearchBar items={searchItems} />
         </div>
       </div>
-    </NavbarContainer>
+    </header>
   );
 }

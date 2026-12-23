@@ -42,12 +42,12 @@ const images = [
     transform: "-ml-0 -mt-32 scale-195",
   },
   {
-    src: "/hero/logos/udemy.png",
+    src: "/hero/logos/Udemy.png",
     rotate: "rotate-[50deg]",
     transform: "-ml-4 -mt-1 scale-140",
   },
   {
-    src: "/hero/logos/youtube.png",
+    src: "/hero/logos/YouTube.png",
 
     rotate: "rotate-[80deg]",
     transform: "-ml-4 -mt-3 scale-190",
@@ -94,9 +94,9 @@ const BackgroundCircles = ({ parallaxRef }) => {
             >
               <Image
                 src={img.src}
-                alt={`circle-${i}`}
+                alt=""
                 fill
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="48px"
                 className="object-contain rounded-full"
               />
             </div>

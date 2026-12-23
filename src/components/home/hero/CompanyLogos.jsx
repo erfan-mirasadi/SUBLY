@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-// import apple1 from "@/public/hero/logos/logo-2.png";
 import ChatGPT from "@/public/hero/logos/ChatGPT.png";
 import Creative_Cloud_Pro from "@/public/hero/logos/Creative_Cloud_Pro.png";
 import HBO_MAX from "@/public/hero/logos/hbo_max.png";
@@ -8,13 +7,11 @@ import netflix from "@/public/hero/logos/netflix.png";
 import PhotoShop from "@/public/hero/logos/PhotoShop.png";
 import Heading from "../../ui/Heading";
 
-// NOTE: I inferred product slugs from the logo names. If you want different slugs,
-// tell me and I'll update them.
 const companyLogos = [
   {
     src: Creative_Cloud_Pro,
     name: "Creative Cloud Pro",
-    href: "/products/creative-cloud-pro",
+    href: "/products/Adobe-Creative-Cloud",
   },
   { src: ChatGPT, name: "ChatGPT", href: "/products/chat-gpt" },
   { src: netflix, name: "Netflix", href: "/products/netflix" },
@@ -26,7 +23,7 @@ const CompanyLogos = ({ className }) => {
   return (
     <div className={className}>
       <h5 className="tagline mb-16 text-center text-[#FFFFFF]/50 font-vazirmatn">
-        <Heading className="scale-150 font-bold" tag="محصولات پرفروش" />
+        <Heading className="scale-150 font-bold" tag="محصولات محبوب" />
       </h5>
       <ul className="flex">
         {companyLogos.map((logo, index) => (

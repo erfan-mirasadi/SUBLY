@@ -1,59 +1,58 @@
-import discordBlack from "@/public/socials/discord.svg";
-import facebook from "@/public/socials/facebook.svg";
-import instagram from "@/public/socials/instagram.svg";
-import telegram from "@/public/socials/telegram.svg";
-import twitter from "@/public/socials/twitter.svg";
-import FooterContainer from "./FooterContainer";
-import Image from "next/image";
-const socials = [
-  {
-    id: "0",
-    title: "Discord",
-    iconUrl: discordBlack,
-    url: "#",
-  },
-  {
-    id: "1",
-    title: "Twitter",
-    iconUrl: twitter,
-    url: "#",
-  },
-  {
-    id: "2",
-    title: "Instagram",
-    iconUrl: instagram,
-    url: "#",
-  },
-  {
-    id: "3",
-    title: "Telegram",
-    iconUrl: telegram,
-    url: "#",
-  },
-  {
-    id: "4",
-    title: "Facebook",
-    iconUrl: facebook,
-    url: "#",
-  },
-];
+import Link from "next/link";
+import { getCatalog } from "@/src/lib/catalog";
+import ContactLinks from "./ContactLinks";
 
-export default function Footer() {
+export default async function Footer() {
+  const { categories, companies } = await getCatalog();
+  const columns = [
+    {
+      title: "دسته‌بندی‌ها",
+      links: [
+        ...categories.map((c) => ({ title: c.title, url: `/category/${c.slug}` })),
+        ...companies.map((c) => ({ title: c.title, url: `/company/${c.slug}` })),
+      ],
+    },
+    {
+      title: "سابلی",
+      links: [
+        { title: "همه محصولات", url: "/products" },
+        { title: "پیگیری سفارش", url: "/order" },
+        { title: "پشتیبانی", url: "/support" },
+      ],
+    },
+  ];
+
   return (
-    <FooterContainer>
-                <p className="text-xs text-[#757185] lg:block">©Erfan {new Date().getFullYear()}. All rights reserved.</p>
-      <ul className="flex gap-5 flex-wrap">
-        {socials.map((item) => (
-          <a
-            key={item.id}
-            href={item.url}
-            target="_blank"
-            className="flex items-center justify-center w-10 h-10 bg-[#15131D] rounded-full transition-colors hover:bg-[#252134]"
-          >
-            <Image src={item.iconUrl} width={16} height={16} alt={item.title} />
-          </a>
+    <footer className="mt-22 border-t border-[#252134] font-vazirmatn">
+      <div className="mx-auto grid max-w-[77.5rem] gap-10 px-5 py-12 sm:grid-cols-2 md:grid-cols-4 md:px-10 lg:px-15">
+        <div className="md:col-span-2">
+          <p className="mb-3 text-lg font-bold">سابلی</p>
+          <p className="mb-5 max-w-sm text-sm leading-7 text-[#ADA8C3]">
+            خرید اشتراک سرویس‌های محبوب دنیا روی حساب شخصی خودتان، با قیمت تومانی شفاف و بدون نیاز
+            به دادن رمز عبور.
+          </p>
+          <div className="max-w-xs">
+            <ContactLinks message="سلام، درباره خرید اشتراک سوال دارم." />
+          </div>
+        </div>
+        {columns.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <p className="mb-3 text-sm font-bold">{title}</p>
+            <ul className="space-y-2 text-sm text-[#ADA8C3]">
+              {links.map((link) => (
+                <li key={link.url}>
+                  <Link href={link.url} className="hover:text-white">
+                    {link.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ))}
-      </ul>
-    </FooterContainer>
-  )
+      </div>
+      <p className="pb-8 text-center text-xs leading-6 text-[#8d88a3]">
+        نام و نشان سرویس‌ها متعلق به صاحبان آن‌هاست و سابلی نماینده رسمی آن‌ها نیست.
+      </p>
+    </footer>
+  );
 }

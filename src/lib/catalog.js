@@ -1,0 +1,113 @@
+import "server-only";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import db from "./db";
+import { shortTitle, toLines } from "./format";
+
+export const CATALOG_TAG = "catalog";
+
+async function rows(query) {
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+function toPlan(plan, entry, options) {
+  return {
+    id: plan.plan_id,
+    model: entry.model.trim(),
+    description: entry.description,
+    features: entry.features.split("،").map((feature) => feature.trim()).filter(Boolean),
+    notes: toLines(entry.info),
+    months: plan.months,
+    // A plan switched on without a verified price or a fresh rate falls back to an inquiry.
+    status: plan.status === "available" && !plan.is_sellable ? "inquiry" : plan.status,
+    price: plan.is_sellable ? plan.selling_price : null,
+    estimate: plan.status === "inquiry" && plan.rate_is_fresh ? plan.selling_price : null,
+    officialPrices: options
+      .filter((option) => option.plan_id === plan.plan_id)
+      .map((option) => ({
+        price: option.price,
+        currency: option.currency,
+        url: option.source_url,
+        verifiedAt: option.verified_at,
+      })),
+  };
+}
+
+const lowest = (prices) => (prices.length ? Math.min(...prices) : null);
+
+async function loadCatalog() {
+  const [products, plans, options, categories, companies] = await Promise.all([
+    rows(
+      db
+        .from("product")
+        .select("*, product_entry(id, model, description, features, info)")
+        .not("slug", "is", null)
+        .order("id")
+    ),
+    rows(db.from("plan_pricing").select("*").neq("status", "hidden").not("months", "is", null)),
+    rows(
+      db
+        .from("plan_purchase_options")
+        .select("plan_id, price, currency, source_url, verified_at")
+        .order("currency", { ascending: false })
+    ),
+    rows(db.from("category").select("*").order("id")),
+    rows(db.from("company").select("*").order("id")),
+  ]);
+
+  return {
+    categories,
+    companies,
+    products: products.map((product) => {
+      const title = product.title.replace(/\s+/g, " ").trim();
+      const entries = new Map(product.product_entry.map((entry) => [entry.id, entry]));
+      const productPlans = plans
+        .filter((plan) => entries.has(plan.entry_id))
+        .sort((a, b) => a.months - b.months || a.entry_id - b.entry_id)
+        .map((plan) => toPlan(plan, entries.get(plan.entry_id), options));
+
+      return {
+        id: product.id,
+        slug: product.slug,
+        title,
+        name: shortTitle(title),
+        caption: product.caption?.trim() ?? "",
+        explanation: toLines(product.explanation),
+        image: product.image_small_url,
+        cover: product.image_big_url,
+        categoryId: product.category_id,
+        companyId: product.company_id,
+        plans: productPlans,
+        priceFrom: lowest(productPlans.map((plan) => plan.price).filter(Boolean)),
+        estimateFrom: lowest(productPlans.map((plan) => plan.estimate).filter(Boolean)),
+      };
+    }),
+  };
+}
+
+// Shared across visitors by the data cache, and across one render by React.
+export const getCatalog = cache(
+  unstable_cache(loadCatalog, ["catalog"], { revalidate: 300, tags: [CATALOG_TAG] })
+);
+
+export async function getProduct(slug) {
+  const { products } = await getCatalog();
+  return products.find((product) => product.slug === slug);
+}
+
+const FEATURED = ["chat-gpt", "claude-ai", "geminiPro", "apple", "spotify", "youtube"];
+
+export async function getFeaturedProducts() {
+  const { products } = await getCatalog();
+  return FEATURED.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
+}
+
+/** Uncached on purpose: checkout must show exactly what the database will charge. */
+export async function getSellablePrices() {
+  const plans = await rows(
+    db.from("plan_pricing").select("plan_id, selling_price").eq("is_sellable", true)
+  );
+  return Object.fromEntries(plans.map((plan) => [plan.plan_id, plan.selling_price]));
+}

@@ -1,121 +1,99 @@
-import { getProductsQuery } from "@/src/hooks/query/product";
-
+import { notFound } from "next/navigation";
+import Breadcrumbs from "@/src/components/Breadcrumbs";
+import JsonLd from "@/src/components/JsonLd";
 import Section from "@/src/components/section/Section";
-import { notFound, redirect } from "next/navigation";
+import { getCatalog, getProduct } from "@/src/lib/catalog";
+import { formatPeriod } from "@/src/lib/format";
+import { SITE_NAME, SITE_URL } from "@/src/lib/site";
 import HeroSection from "./HeroSection";
-// import SecondSection from "./SecondSection";
-// import ThirdSection from "./ThirdSection";
+import PlanNotes from "./PlanNotes";
 import PriceSection from "./PriceSection";
-import ProductInfo from "./ProductInfo";
+import RelatedProducts from "./RelatedProducts";
 
-export default async function ProductPlanPage({ params, searchParams }) {
+export async function generateStaticParams() {
+  const { products } = await getCatalog();
+  return products.map(({ slug }) => ({ slug }));
+}
+
+const describe = (product) => {
+  const models = [...new Set(product.plans.map((plan) => plan.model))];
+  return [
+    `${product.caption}.`,
+    models.length > 0 && `پلن‌های ${models.join("، ")}`,
+    "روی حساب شخصی خودتان، با قیمت تومانی و پشتیبانی فارسی در سابلی.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+};
+
+export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const { plan } = await searchParams;
+  const product = await getProduct(slug);
+  if (!product) return {};
 
-  const products = await getProductsQuery();
-  const data = products?.find((p) => p.slug === slug);
+  const title = product.title.startsWith("خرید") ? product.title : `خرید ${product.title}`;
+  const description = describe(product);
+  const url = `/products/${slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, images: [product.cover], locale: "fa_IR", siteName: SITE_NAME, type: "website" },
+  };
+}
 
-  if (!data) {
-    notFound();
-  }
-
-  // Find the first available plan if no plan is specified
-  if (!plan) {
-    const firstAvailablePlan = data.product_entry
-      ?.flatMap((entry) =>
-        entry.product_plans?.filter((plan) => plan.is_available !== false)
-      )
-      ?.sort((a, b) => parseInt(a.title) - parseInt(b.title))[0]; // Sort by duration and get first
-
-    if (firstAvailablePlan) {
-      redirect(`/products/${slug}?index=0&plan=${firstAvailablePlan.title}`);
-    } else {
-      notFound(); // No available plans
-    }
-  }
-
-  // Extract all available plans for this product
-  // const allPlanTitles = Array.from(
-  //   new Set(
-  //     data.product_entry
-  //       ?.flatMap((entry) => entry.product_plans.map((plan) => plan.title))
-  //       .filter(Boolean) || []
-  //   )
-  // );
-  // const planExists = allPlanTitles.some(
-  //   (title) => title.toLowerCase() === plan.toLowerCase()
-  // );
-  // if (!data || !planExists) notFound();
-
+function productJsonLd(product) {
+  const offers = product.plans
+    .filter((plan) => plan.price)
+    .map((plan) => ({
+      "@type": "Offer",
+      name: `${plan.model}، ${formatPeriod(plan.months)}`,
+      url: `${SITE_URL}/products/${product.slug}`,
+      priceCurrency: "IRR",
+      price: plan.price * 10,
+      availability: "https://schema.org/InStock",
+    }));
+  // Google rejects a Product without an offer, and an inquiry has no price to publish.
   return (
-    <Section
-      className="overflow-hidden lg:pt-0 pt-[6rem] lg:translate-y-[5.25rem] -mt-[4.6rem]"
-      id="roadmap"
-      crosses
-      crossesOffset="lg:translate-y-[5.25rem]"
-      customPaddings
-    >
-      <HeroSection product={data} />
-      {/* <SecondSection product={data} /> */}
-      {/* <ThirdSection /> */}
-      <PriceSection params={slug} data={data} plan={plan} />
-
-      <ProductInfo data={data} plan={plan} />
-    </Section>
+    offers.length > 0 && {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.title,
+      description: describe(product),
+      image: [product.cover, product.image],
+      brand: { "@type": "Brand", name: product.name },
+      offers,
+    }
   );
 }
 
-// Generate static params for all product/plan combinations
-// export async function generateStaticParams() {
-//   const products = await getProductsQuery();
-//   const params = [];
+export default async function ProductPage({ params }) {
+  const { slug } = await params;
+  const { products, categories } = await getCatalog();
+  const product = products.find((item) => item.slug === slug);
+  if (!product) notFound();
 
-//   products?.forEach((product) => {
-//     const allPlanTitles = Array.from(
-//       new Set(
-//         product.product_entry
-//           ?.flatMap((entry) => entry.product_plans.map((plan) => plan.title))
-//           .filter(Boolean) || []
-//       )
-//     );
+  const category = categories.find(({ id }) => id === product.categoryId);
+  const related = products
+    .filter((item) => item.id !== product.id && item.categoryId === product.categoryId)
+    .slice(0, 4);
+  const jsonLd = productJsonLd(product);
 
-//     // allPlanTitles.forEach((planTitle) => {
-//     //   params.push({
-//     //     slug: product.slug,
-//     //     plan: planTitle.toLowerCase(),
-//     //   });
-//     // });
-//   });
-
-//   return params;
-// }
-
-// Generate metadata for each plan page
-// export async function generateMetadata({ params }) {
-//   const { slug, plan } = await params;
-//   const products = await getProductsQuery();
-//   const data = products?.find((p) => p.slug === slug);
-
-//   if (!data) {
-//     return {
-//       title: "Product Not Found",
-//     };
-//   }
-
-//   const planTitle = plan.charAt(0).toUpperCase() + plan.slice(1);
-
-//   return {
-//     title: `SABLY | ${data.title} - ${planTitle} Plan  `,
-//     description: `Get ${data.title} with ${planTitle} plan. ${
-//       data.caption || data.description || ""
-//     }`,
-//     openGraph: {
-//       title: `${data.title} - ${planTitle} Plan`,
-//       description: `Get ${data.title} with ${planTitle} plan`,
-//       images: data.image_small_url ? [data.image_small_url] : [],
-//     },
-//     alternates: {
-//       canonical: `/products/${slug}/${plan}`,
-//     },
-//   };
-// }
+  return (
+    <Section className="overflow-hidden" customPaddings>
+      <Breadcrumbs
+        items={[
+          category
+            ? { title: category.title, url: `/category/${category.slug}` }
+            : { title: "محصولات", url: "/products" },
+          { title: product.name, url: `/products/${slug}` },
+        ]}
+      />
+      {jsonLd && <JsonLd data={jsonLd} />}
+      <HeroSection product={product} />
+      <PriceSection product={product} />
+      <PlanNotes plans={product.plans} />
+      {related.length > 0 && <RelatedProducts products={related} />}
+    </Section>
+  );
+}

@@ -1,21 +1,6 @@
-/* Fonts */
-@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap");
-
 @import "tailwindcss";
 
 :root {
-  --font-roboto: "Roboto", sans-serif;
-  --font-sora: "Sora", sans-serif;
-  --font-code: "Source Code Pro", monospace;
-  --font-grotesk: "Space Grotesk", sans-serif;
-  --font-inter: "Inter", sans-serif;
-  --font-vazirmatn: "Vazirmatn", sans-serif;
-
   --conic-gradient: conic-gradient(
     from 225deg,
     #ffc876,
@@ -30,17 +15,12 @@
   color-scheme: dark;
 }
 
-@theme {
-  --font-sans: var(--font-roboto);
-  --font-sora: var(--font-sora);
-  --font-code: var(--font-code);
-  --font-grotesk: var(--font-grotesk);
-  --font-inter: var(--font-inter);
-  --font-poppins: var(--font-poppins);
-  --font-vazirmatn: var(--font-vazirmatn);
+@theme inline {
+  --font-sans: var(--font-vazir), sans-serif;
+  --font-vazirmatn: var(--font-vazir), sans-serif;
+  --font-grotesk: var(--font-space-grotesk), var(--font-vazir), sans-serif;
+  --font-code: ui-monospace, var(--font-vazir), monospace;
 }
-/* Variables */
-/* Variables */
 
 * {
   a {
@@ -232,35 +212,6 @@
   /* transform: translateX(-58%) !important; */
   color: #ffffff;
 }
-/* 
-@media (max-width: 990px) {
-  .slider-controler .swiper-button-next {
-    left: 70% !important;
-    transform: translateX(-70%) !important;
-  }
-}
-
-@media (max-width: 450px) {
-  .slider-controler .swiper-button-next {
-    left: 80% !important;
-    transform: translateX(-80%) !important;
-    color: #ffffff;
-  }
-}
-
-@media (max-width: 990px) {
-  .slider-controler .swiper-button-prev {
-    left: 30% !important;
-    transform: translateX(-30%) !important;
-  }
-}
-
-@media (max-width: 450px) {
-  .slider-controler .swiper-button-prev {
-    left: 20% !important;
-    transform: translateX(-20%) !important;
-  }
-} */
 
 .swiper-button-next {
   color: white !important;
@@ -297,5 +248,27 @@
   100% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+.cart-drawer::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.cart-drawer[open] {
+  animation: slide-in 0.3s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
   }
 }

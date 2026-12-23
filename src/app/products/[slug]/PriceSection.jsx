@@ -1,40 +1,29 @@
+import ContactLinks from "@/src/components/ContactLinks";
 import Section from "@/src/components/section/Section";
-import React from "react";
-import PlanSwitchTab from "./PlanSwitchTab";
-import PlanCards from "./PlanCards";
+import PlanPicker from "./PlanPicker";
 import StyleLines from "./StyleLines";
-import Link from "next/link";
 
-export default function PriceSection({ params, data, plan }) {
+export default function PriceSection({ product }) {
   return (
     <Section className="overflow-hidden" id="pricing">
-      <div className="max-w-[77.5rem] mx-auto px-5 md:px-10 lg:px-15 xl:max-w-[87.5rem] relative z-2 flex flex-col items-center">
-        <div className="relative w-full">
-          <PlanSwitchTab params={params} data={data} currentPlan={plan} />
-          <div className="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-10">
-            {data.product_entry.map((item, index) => (
-              <PlanCards
-                key={item.id}
-                data={{
-                  ...item,
-                  title: data.title,
-                  image: data.image_small_url,
-                }}
-                plan={plan}
-                index={index}
-              />
-            ))}
+      <div className="relative z-2 mx-auto max-w-[77.5rem] px-5 font-vazirmatn md:px-10 lg:px-15 xl:max-w-[87.5rem]">
+        {product.plans.length > 0 ? (
+          <div className="relative">
+            <PlanPicker product={product} />
+            <StyleLines />
           </div>
-          <StyleLines />
-        </div>
-        <div className="cursor-pointer  flex justify-center mt-10">
-          <Link
-            href="/support"
-            className="text-xs font-code font-bold tracking-wider uppercase border-b "
-          >
-            پشتیبانی و مشاوره
-          </Link>
-        </div>
+        ) : (
+          <div className="mx-auto max-w-md rounded-2xl border border-white/10 p-6 text-center">
+            <h2 className="mb-2 text-xl font-bold">استعلام قیمت</h2>
+            <p className="mb-5 text-sm leading-7 text-[#ADA8C3]">
+              قیمت رسمی این سرویس هنوز تایید نشده است. برای اطلاع از امکان خرید پیام بدهید.
+            </p>
+            <ContactLinks
+              slug={product.slug}
+              message={`سلام، درباره خرید ${product.name} سوال دارم.`}
+            />
+          </div>
+        )}
       </div>
     </Section>
   );

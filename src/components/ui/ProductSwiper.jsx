@@ -9,7 +9,7 @@ import "swiper/css/pagination";
 import Image from "next/image";
 import Link from "next/link";
 
-const ProductSwiper = ({ items }) => {
+const ProductSwiper = ({ products }) => {
   return (
     <div className="relative top-0 w-full max-w-screen mx-auto">
       <style jsx global>{`
@@ -49,14 +49,14 @@ const ProductSwiper = ({ items }) => {
         }}
         className="swiper-container !px-12 pb-12"
       >
-        {items.products.map((item, index) => (
+        {products.map((item, index) => (
           <SwiperSlide key={`${item.id}-${index}`}>
             {({ isActive }) => (
               <div className="flex justify-center items-center transition-all duration-500">
                 <Link href={`/products/${item.slug}`}>
                   <Image
-                    src={item.image_small_url}
-                    alt={item.title}
+                    src={item.image}
+                    alt={item.name}
                     width={300}
                     height={300}
                     className={`rounded-xl transition-opacity duration-500 ${
