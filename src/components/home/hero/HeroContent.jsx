@@ -7,14 +7,14 @@ export default function HeroContent() {
         <span className="block md:inline">خرید اشتراک روی حساب خودتان</span>
         <span className="relative mx-4.5 mr-11 inline-flex translate-y-3 scale-200 justify-center md:translate-y-8.5">
           <Image
-            src="/hero/logo1.png"
+            src="/hero/logo1.webp"
             alt="سابلی"
             width={200}
             height={160}
             className="h-20 w-25"
           />
           <Image
-            src="/hero/curve.png"
+            src="/hero/curve.webp"
             alt=""
             width={624}
             height={28}

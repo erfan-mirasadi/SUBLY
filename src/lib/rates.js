@@ -4,6 +4,7 @@ import db from "./db";
 import { pickRate, readTgjuQuote } from "./rateRules";
 
 const REFRESH_AFTER_MS = 30 * 60 * 1000;
+const LIVE_PROJECT = "spnkwuvimsrrjketymiq";
 
 async function getJson(url) {
   const response = await fetch(url, {
@@ -78,8 +79,9 @@ export async function refreshRates() {
 }
 
 export async function refreshRatesIfStale() {
-  // Preview deployments share the production database, so they must not move live prices.
-  if (process.env.VERCEL_ENV === "preview") return false;
+  // A preview may move prices in the staging database, never the live ones.
+  const usesLiveDatabase = process.env.NEXT_PUBLIC_SUPABASE_URL.includes(LIVE_PROJECT);
+  if (process.env.VERCEL_ENV === "preview" && usesLiveDatabase) return false;
 
   try {
     const { data, error } = await db.from("currencies").select("checked_at, last_error_at");

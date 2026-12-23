@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import ChatGPT from "@/public/hero/logos/ChatGPT.png";
-import Creative_Cloud_Pro from "@/public/hero/logos/Creative_Cloud_Pro.png";
-import HBO_MAX from "@/public/hero/logos/hbo_max.png";
-import netflix from "@/public/hero/logos/netflix.png";
-import PhotoShop from "@/public/hero/logos/PhotoShop.png";
+import ChatGPT from "@/public/hero/logos/ChatGPT.webp";
+import Creative_Cloud_Pro from "@/public/hero/logos/Creative_Cloud_Pro.webp";
+import HBO_MAX from "@/public/hero/logos/hbo_max.webp";
+import netflix from "@/public/hero/logos/netflix.webp";
+import PhotoShop from "@/public/hero/logos/PhotoShop.webp";
 import Heading from "../../ui/Heading";
 
 const companyLogos = [
@@ -40,8 +40,7 @@ const CompanyLogos = ({ className }) => {
                 width={134}
                 height={28}
                 alt={logo.name}
-                style={{ width: "auto", height: "auto" }}
-                className="max-w-[400px] max-h-[400px] object-contain cursor-pointer hover:scale-125 transition-transform duration-500"
+                className="h-auto w-48 object-contain hover:scale-125 transition-transform duration-500"
               />
             </Link>
           </li>

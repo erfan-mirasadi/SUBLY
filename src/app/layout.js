@@ -56,7 +56,7 @@ export default function RootLayout({ children }) {
             name: SITE_NAME,
             alternateName: "Sably",
             url: SITE_URL,
-            logo: `${SITE_URL}/hero/logo1.png`,
+            logo: `${SITE_URL}/hero/logo1.webp`,
           }}
         />
       </body>

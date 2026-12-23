@@ -25,7 +25,7 @@ export default async function NavBar() {
         <Menu items={items} />
         <Link href="/" className="flex shrink-0 scale-210 items-center md:max-lg:origin-right">
           <Image
-            src="/hero/logo1.png"
+            src="/hero/logo1.webp"
             alt="سابلی"
             width={96}
             height={64}

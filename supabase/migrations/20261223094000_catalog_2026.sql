@@ -4,13 +4,36 @@
 -- kept for comparison only.
 -- `price` and `is_available` only matter to the old storefront, which will show these as unavailable.
 
+-- The whole catalog as it was, for the rollback. The private schema is out of reach of the API.
+create table private.category_before_2026 as table public.category;
+create table private.company_before_2026 as table public.company;
+create table private.product_before_2026 as table public.product;
+create table private.product_entry_before_2026 as table public.product_entry;
+create table private.product_plans_before_2026 as table public.product_plans;
+
+-- Small copies of the pictures ship with the site, so they need no paid resizing. The originals
+-- stay in Storage.
+update public.product set
+  image_small_url = '/catalog/' || slug || '.webp',
+  image_big_url = '/catalog/' || slug || '-cover.webp'
+where slug in (
+  'Adobe-Creative-Cloud', 'Amazon-Prime-Video', 'HBO-Max', 'apple-music', 'apple', 'appletvplus',
+  'capcutpro', 'castBox', 'chat-gpt', 'claude-ai', 'corsurai', 'disneyPLus',
+  'geminiPro', 'linkedin', 'netflix', 'perplexity-ai', 'photoshop', 'soundcloud',
+  'spotify', 'udemy', 'youtube'
+);
+update public.category set image_url = '/catalog/category-' || slug || '.webp'
+where slug in ('movies', 'socialmedia', 'music', 'ai');
+update public.company set image_url = '/catalog/company-' || slug || '.webp'
+where slug in ('apple', 'adobe');
+
 insert into public.product (title, caption, slug, explanation, image_small_url, image_big_url) values (
   'اکانت Canva (کنوا)', 'طراحی ساده با قالب آماده', 'canva',
   'کنوا ابزار طراحی آنلاین است؛ برای پست، ارائه، رزومه و ویدیو بدون نیاز به دانش طراحی.
 قالب آماده برای شبکه‌های اجتماعی و چاپ
 حذف پس‌زمینه عکس با یک کلیک
 کار روی وب و موبایل',
-  '/catalog/canva.png', '/catalog/canva-cover.png'
+  '/catalog/canva.webp', '/catalog/canva-cover.webp'
 );
 
 update public.product set

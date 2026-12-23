@@ -60,7 +60,7 @@ function productJsonLd(product) {
       "@type": "Product",
       name: product.title,
       description: describe(product),
-      image: [product.cover, product.image],
+      image: [product.cover, product.image].map((src) => new URL(src, SITE_URL).href),
       brand: { "@type": "Brand", name: product.name },
       offers,
     }

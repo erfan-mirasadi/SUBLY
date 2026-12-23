@@ -7,47 +7,47 @@ import { MouseParallax } from "react-just-parallax";
 // Images for the circles that appear around the rings
 const images = [
   {
-    src: "/hero/logos/ChatGPT.png",
+    src: "/hero/logos/ChatGPT.webp",
     rotate: "rotate-[49deg]",
     transform: "-ml-3 -mt-36 scale-160",
   },
   {
-    src: "/hero/logos/hbo_max.png",
+    src: "/hero/logos/hbo_max.webp",
     rotate: "rotate-[33deg]",
     transform: "-ml-12 -mt-6 scale-160",
   },
   {
-    src: "/hero/logos/Creative_Cloud_Pro.png",
+    src: "/hero/logos/Creative_Cloud_Pro.webp",
     rotate: "-rotate-[50deg]",
     transform: "-ml-12 -mt-2 scale-145",
   },
   {
-    src: "/hero/logos/netflix.png",
+    src: "/hero/logos/netflix.webp",
     rotate: "rotate-[23deg]",
     transform: "-ml-3 mt-[206px] scale-140",
   },
   {
-    src: "/hero/logos/PhotoShop.png",
+    src: "/hero/logos/PhotoShop.webp",
     rotate: "-rotate-[28deg]",
     transform: "ml-20 -mt-1 scale-125",
   },
   {
-    src: "/hero/logos/apple_music.png",
+    src: "/hero/logos/apple_music.webp",
     rotate: "-rotate-[73deg]",
     transform: "-ml-3 -mt-32 scale-195",
   },
   {
-    src: "/hero/logos/spotify.png",
+    src: "/hero/logos/spotify.webp",
     rotate: "-rotate-[48deg]",
     transform: "-ml-0 -mt-32 scale-195",
   },
   {
-    src: "/hero/logos/Udemy.png",
+    src: "/hero/logos/Udemy.webp",
     rotate: "rotate-[50deg]",
     transform: "-ml-4 -mt-1 scale-140",
   },
   {
-    src: "/hero/logos/YouTube.png",
+    src: "/hero/logos/YouTube.webp",
 
     rotate: "rotate-[80deg]",
     transform: "-ml-4 -mt-3 scale-190",

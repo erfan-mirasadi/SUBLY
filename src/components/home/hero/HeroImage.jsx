@@ -15,7 +15,7 @@ export default function HeroImage({ products }) {
                 title="قیمت به نرخ روز"
                 text="بر پایه قیمت سایت رسمی هر سرویس"
                 href="/products"
-                image="/hero/logos/spotify.png"
+                image="/hero/logos/spotify.webp"
               />
             </ScrollParallax>
           </div>

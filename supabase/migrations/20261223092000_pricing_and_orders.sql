@@ -1,6 +1,9 @@
 -- Pricing: one purchase option per currency, priced in SQL so the shop, the checkout and the
 -- admin panel can never disagree. All money is numeric; Toman unless a column says otherwise.
 
+-- The old site multiplies its prices by these rates, so the rollback must be able to bring them back.
+create table private.currencies_before_2026 as table public.currencies;
+
 -- Float columns lose Tomans above ~16.7 million. Going through double keeps every stored digit.
 alter table public.currencies
   alter column price type numeric(14, 2) using price::double precision::numeric(14, 2),

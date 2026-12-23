@@ -31,7 +31,7 @@ function RoadMapCircle({ apps }) {
         <div className="w-24 aspect-square m-auto p-[3px] bg-conic-gradient rounded-full">
           <div className="flex items-center justify-center w-full h-full bg-[#0E0C15] rounded-full">
             <Image
-              src="/hero/logo1.png"
+              src="/hero/logo1.webp"
               alt="SABLY"
               width={100}
               height={100}

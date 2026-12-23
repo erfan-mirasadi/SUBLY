@@ -1,4 +1,4 @@
-import gradient from "@/public/gradient.png";
+import gradient from "@/public/gradient.webp";
 import Image from "next/image";
 
 function Gradient() {

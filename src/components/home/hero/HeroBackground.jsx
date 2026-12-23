@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroBackground from "@/public/hero/logo1.png";
+import heroBackground from "@/public/hero/logo1.webp";
 import BackgroundCircles from "./BackgroundCircles";
 
 export default function HeroBackground({ parallaxRef }) {
