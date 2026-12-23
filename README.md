@@ -29,15 +29,25 @@ price = cost + markup % + buffer %, at least the minimum profit, rounded up to 1
 ```
 
 - Each plan can hold a USD and a TRY price. Only prices marked eligible are used, and the cheaper one wins.
-- Rates come from `priceto.day` (TGJU) and `navasan.net`, checked every 30 minutes when someone visits.
-  A jump above the limit needs both sources to agree. Official government rates are never used.
-- Checkout closes by itself when the last good rate is too old.
+- Rates come straight from `tgju.org`, checked every 30 minutes when someone visits. `navasan.net` confirms
+  jumps above the limit, and takes over only when the stored rate has expired. Official government rates are never used.
+- A rate's age is counted from the time the source quoted it (`currencies.quoted_at`), not from when we asked.
+  Past `max_rate_age_hours`, prices disappear and plans ask for an inquiry. A manual rate ages by `manual_set_at`.
 - The server recalculates every order and stores its rate, cost and price.
 
 ## Orders
 
-Order → review by an admin → payment instructions → receipt → payment confirmed → activation → done.
-Payment instructions stay hidden until they are written and switched on in the panel.
+For now every purchase happens on Telegram: the button on a plan opens the chat with the product, plan,
+period, price and link already written. The site has no cart, checkout, order tracking or customer accounts.
+
+The full order flow is kept but switched off. Next.js ignores folders that start with an underscore, so
+its pages and server actions are not part of the build. To bring it back:
+
+1. Rename `src/app/_checkout` to `checkout` and `src/app/_order` to `order`.
+2. Remove `/checkout` and `/order` from the redirects in `next.config.mjs`.
+3. Put `Cart` back in `NavBar`, `Toaster` from `sonner` in the layout, and `addToCart` on the plan card.
+
+Its steps: order → review by an admin → payment instructions → receipt → payment confirmed → activation → done.
 Customer passwords are never asked for or stored.
 
 ## Releasing the 2026 version

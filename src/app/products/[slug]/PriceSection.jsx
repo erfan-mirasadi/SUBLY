@@ -1,5 +1,6 @@
-import ContactLinks from "@/src/components/ContactLinks";
+import TelegramButton from "@/src/components/TelegramButton";
 import Section from "@/src/components/section/Section";
+import { SITE_URL } from "@/src/lib/site";
 import PlanPicker from "./PlanPicker";
 import StyleLines from "./StyleLines";
 
@@ -18,10 +19,12 @@ export default function PriceSection({ product }) {
             <p className="mb-5 text-sm leading-7 text-[#ADA8C3]">
               قیمت رسمی این سرویس هنوز تایید نشده است. برای اطلاع از امکان خرید پیام بدهید.
             </p>
-            <ContactLinks
+            <TelegramButton
               slug={product.slug}
-              message={`سلام، درباره خرید ${product.name} سوال دارم.`}
-            />
+              message={`سلام، درباره خرید ${product.name} سوال دارم.\n${SITE_URL}/products/${product.slug}`}
+            >
+              استعلام در تلگرام
+            </TelegramButton>
           </div>
         )}
       </div>

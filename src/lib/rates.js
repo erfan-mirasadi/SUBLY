@@ -1,16 +1,13 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import db from "./db";
-import { pickRate } from "./rateRules";
+import { pickRate, readTgjuQuote } from "./rateRules";
 
 const REFRESH_AFTER_MS = 30 * 60 * 1000;
-const CURRENCIES = ["USD", "TRY"];
 
 async function getJson(url) {
   const response = await fetch(url, {
     cache: "no-store",
-    // priceto.day turns away requests that keep Node's default user agent.
-    headers: { "user-agent": "exchange-rate-client/1.0" },
     signal: AbortSignal.timeout(6000),
   });
   if (!response.ok) throw new Error(`${url} answered ${response.status}`);
@@ -19,63 +16,63 @@ async function getJson(url) {
 
 // Both publish Iranian free-market rates. Official government rates must never be added here.
 const providers = [
-  async function priceToDay(currency) {
-    const { price, time } = await getJson(
-      `https://api.priceto.day/v1/latest/irr/${currency.toLowerCase()}`
-    );
-    return { source: "priceto.day (TGJU)", toman: price / 10, quotedAt: time };
+  async function tgju() {
+    const { current } = await getJson("https://call1.tgju.org/ajax.json");
+    return {
+      USD: readTgjuQuote(current.price_dollar_rl),
+      TRY: readTgjuQuote(current.price_try),
+    };
   },
-  async function navasan(currency) {
-    const rates = await getJson(
+  async function navasan() {
+    const { usd, try: lira } = await getJson(
       "https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/fiat.json"
     );
-    const { value, date } = rates[currency.toLowerCase()];
-    return {
+    const toQuote = ({ value, date }) => ({
       source: "navasan.net",
+      isBackup: true,
       toman: Number(value),
       quotedAt: new Date(date * 1000).toISOString(),
-    };
+    });
+    return { USD: toQuote(usd), TRY: toQuote(lira) };
   },
 ];
 
-async function refreshCurrency(name, current, maxChangePct) {
-  const results = await Promise.allSettled(providers.map((load) => load(name)));
-  const quotes = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
-  const { quote, error } = pickRate({ current, quotes, maxChangePct });
+async function saveRate({ name, price, quoted_at }, quotes, settings) {
+  const { quote, error } = pickRate({
+    stored: { toman: price, quotedAt: quoted_at },
+    quotes,
+    maxAgeHours: settings.max_rate_age_hours,
+    maxChangePct: settings.max_rate_change_pct,
+  });
   const now = new Date().toISOString();
 
-  // The last good rate stays in place on failure; checkout closes by itself once it gets too old.
+  // The last good rate stays in place on failure; its price disappears by itself once it is too old.
   const { error: writeError } = await db
     .from("currencies")
-    .update(
-      quote
-        ? {
-            price: quote.toman,
-            source: quote.source,
-            quoted_at: quote.quotedAt,
-            checked_at: now,
-            last_error: null,
-            last_error_at: null,
-          }
-        : { last_error: error, last_error_at: now }
-    )
+    .update({
+      ...(quote && { price: quote.toman, source: quote.source, quoted_at: quote.quotedAt }),
+      ...(error
+        ? { last_error: error, last_error_at: now }
+        : { checked_at: now, last_error: null, last_error_at: null }),
+    })
     .eq("name", name);
   if (writeError) throw new Error(writeError.message);
 
-  return { currency: name, toman: quote?.toman ?? current, error: error ?? null };
+  return { currency: name, toman: quote?.toman ?? price, error: error ?? null };
 }
 
 export async function refreshRates() {
-  const [rates, settings] = await Promise.all([
-    db.from("currencies").select("name, price"),
-    db.from("pricing_settings").select("max_rate_change_pct").single(),
+  const [rates, settings, results] = await Promise.all([
+    db.from("currencies").select("name, price, quoted_at").in("name", ["USD", "TRY"]),
+    db.from("pricing_settings").select("max_rate_change_pct, max_rate_age_hours").single(),
+    Promise.allSettled(providers.map((load) => load())),
   ]);
   if (rates.error ?? settings.error) throw new Error((rates.error ?? settings.error).message);
 
-  const current = Object.fromEntries(rates.data.map(({ name, price }) => [name, price]));
+  const answers = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
   return Promise.all(
-    CURRENCIES.map((name) =>
-      refreshCurrency(name, current[name], settings.data.max_rate_change_pct)
+    rates.data.map((rate) =>
+      saveRate(rate, answers.map((quotes) => quotes[rate.name]), settings.data)
     )
   );
 }

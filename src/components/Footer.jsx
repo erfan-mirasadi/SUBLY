@@ -16,7 +16,6 @@ export default async function Footer() {
       title: "سابلی",
       links: [
         { title: "همه محصولات", url: "/products" },
-        { title: "پیگیری سفارش", url: "/order" },
         { title: "پشتیبانی", url: "/support" },
       ],
     },
@@ -32,7 +31,7 @@ export default async function Footer() {
             به دادن رمز عبور.
           </p>
           <div className="max-w-xs">
-            <ContactLinks message="سلام، درباره خرید اشتراک سوال دارم." />
+            <ContactLinks message="سلام، از سایت سابلی پیام می‌دهم." />
           </div>
         </div>
         {columns.map(({ title, links }) => (

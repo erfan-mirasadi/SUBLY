@@ -1,9 +1,9 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(35);
+select plan(42);
 
-insert into currencies (name, price, checked_at) values ('USD', 200000, now()), ('TRY', 4000, now())
-  on conflict (name) do update set price = excluded.price, checked_at = excluded.checked_at, manual_price = null;
+insert into currencies (name, price, quoted_at) values ('USD', 200000, now()), ('TRY', 4000, now())
+  on conflict (name) do update set price = excluded.price, quoted_at = excluded.quoted_at, manual_price = null;
 update pricing_settings set markup_pct = 10, buffer_pct = 2, payment_fee_pct = 0, payment_fee_toman = 0,
   min_profit_toman = 0, rounding_toman = 10000, max_rate_age_hours = 12, payment_enabled = false;
 
@@ -81,9 +81,27 @@ select results_eq(
   'price, rate and cost stay frozen on the order'
 );
 
-update currencies set checked_at = now() - interval '13 hours';
-select ok(not (select is_sellable from plan_pricing where plan_id = 9001), 'a stale rate blocks sales');
+update currencies set quoted_at = now() - interval '13 hours', checked_at = now();
+select ok(not (select is_sellable from plan_pricing where plan_id = 9001), 'an old quote blocks sales even when it was fetched just now');
 select throws_ok($$select create_order(array[9001], 4480000, 'a', 'telegram', '@a')$$, 'NOT_SELLABLE', 'a stale rate blocks checkout');
+
+update pricing_settings set max_rate_age_hours = 14;
+select ok((select is_sellable from plan_pricing where plan_id = 9001), 'the age limit in the settings decides');
+update pricing_settings set max_rate_age_hours = 12;
+
+update currencies set quoted_at = now() + interval '1 hour';
+select ok(not (select bool_or(is_fresh) from effective_rates), 'a quote from the future is never fresh');
+update currencies set quoted_at = now() + interval '2 minutes';
+select ok((select bool_and(is_fresh) from effective_rates), 'a small clock difference is tolerated');
+update currencies set quoted_at = null, checked_at = now();
+select ok(not (select bool_or(is_fresh) from effective_rates), 'a rate without a quotation time is never fresh');
+
+update currencies set manual_price = 300000, manual_set_at = now(), quoted_at = now() - interval '5 days';
+select ok((select bool_and(is_fresh) from effective_rates), 'a new manual rate is fresh whatever the provider says');
+update currencies set manual_set_at = now() - interval '13 hours', quoted_at = now();
+select ok(not (select bool_or(is_fresh) from effective_rates), 'an old manual rate expires by its own time');
+update currencies set manual_price = null;
+select ok((select bool_and(is_fresh) from effective_rates), 'going back to automatic uses the quotation time again');
 
 select throws_ok($$update pricing_settings set payment_enabled = true, payment_instructions = null$$, '23514', null, 'payments need instructions first');
 

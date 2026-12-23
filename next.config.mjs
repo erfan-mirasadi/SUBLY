@@ -4,6 +4,9 @@ const supabase = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // A page nobody opened for an hour is rebuilt before it is shown, so a quiet page cannot greet
+  // its next visitor with a price from an expired exchange rate.
+  expireTime: 3600,
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "spnkwuvimsrrjketymiq.supabase.co", pathname: "/storage/**" },
@@ -16,9 +19,10 @@ const nextConfig = {
   },
   redirects: async () => [
     { source: "/contactUs", destination: "/support", permanent: true },
-    ...["/login", "/profile", "/profile/:path*", "/success"].map((source) => ({
+    // Orders are taken on Telegram for now, so old account, cart and order links lead to the plans.
+    ...["/login", "/profile/:path*", "/success", "/checkout", "/order/:path*"].map((source) => ({
       source,
-      destination: "/order",
+      destination: "/products",
       permanent: false,
     })),
   ],

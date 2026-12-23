@@ -2,7 +2,6 @@ import "./globals.css";
 import { after } from "next/server";
 import { Space_Grotesk, Vazirmatn } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Toaster } from "sonner";
 import Footer from "../components/Footer";
 import JsonLd from "../components/JsonLd";
 import NavBar from "../components/navBar/NavBar";
@@ -49,7 +48,6 @@ export default function RootLayout({ children }) {
         <NavBar />
         <main className="flex-1 pt-[4.75rem] lg:pt-[5.25rem]">{children}</main>
         <Footer />
-        <Toaster theme="dark" position="top-center" dir="rtl" className="font-vazirmatn" />
         <Analytics />
         <JsonLd
           data={{

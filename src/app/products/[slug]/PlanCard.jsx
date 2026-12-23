@@ -1,10 +1,7 @@
 import { FaCheckCircle } from "react-icons/fa";
-import { toast } from "sonner";
-import Button from "@/src/components/Button";
-import ContactLinks from "@/src/components/ContactLinks";
-import { addToCart, useCart } from "@/src/components/cart/cartStore";
-import { countInterest } from "@/src/lib/interest";
+import TelegramButton from "@/src/components/TelegramButton";
 import { formatDate, formatNumber, formatOfficialPrice, formatPeriod } from "@/src/lib/format";
+import { purchaseMessage } from "@/src/lib/purchaseMessage";
 
 const titleColors = [
   "text-[#ffd294]",
@@ -15,21 +12,6 @@ const titleColors = [
 ];
 
 export default function PlanCard({ plan, product, index, hidden }) {
-  const isInCart = useCart().some(({ id }) => id === plan.id);
-
-  const handleAdd = () => {
-    addToCart({
-      id: plan.id,
-      slug: product.slug,
-      name: product.name,
-      image: product.image,
-      model: plan.model,
-      months: plan.months,
-    });
-    countInterest("order_start", product.slug);
-    toast.success("به سبد خرید اضافه شد");
-  };
-
   return (
     <article
       hidden={hidden}
@@ -81,18 +63,9 @@ export default function PlanCard({ plan, product, index, hidden }) {
       )}
 
       <div className="my-5">
-        {plan.price ? (
-          <Button
-            {...(isInCart ? { href: "/checkout" } : { type: "button", onClick: handleAdd })}
-          >
-            {isInCart ? "ثبت سفارش" : "افزودن به سبد"}
-          </Button>
-        ) : (
-          <ContactLinks
-            slug={product.slug}
-            message={`سلام، درباره خرید ${product.name}، پلن ${plan.model} (${formatPeriod(plan.months)}) سوال دارم.`}
-          />
-        )}
+        <TelegramButton slug={product.slug} message={purchaseMessage(product, plan)}>
+          {plan.price ? "خرید در تلگرام" : "استعلام در تلگرام"}
+        </TelegramButton>
       </div>
 
       <ul className="space-y-2">

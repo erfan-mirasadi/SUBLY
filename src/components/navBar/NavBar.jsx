@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import Cart from "../cart/Cart";
 import DropdownNavigator from "./DropdownNavigator";
 import Menu from "./Menu";
 import NavItem from "./NavItem";
@@ -43,10 +42,7 @@ export default async function NavBar() {
             )
           )}
         </nav>
-        <div className="flex items-center gap-2">
-          <Cart />
-          <SearchBar items={searchItems} />
-        </div>
+        <SearchBar items={searchItems} />
       </div>
     </header>
   );

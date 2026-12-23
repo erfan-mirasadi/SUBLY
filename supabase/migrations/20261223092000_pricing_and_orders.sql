@@ -16,7 +16,7 @@ alter table public.currencies
 
 comment on column public.currencies.price is 'Toman per unit: last accepted free-market rate';
 comment on column public.currencies.quoted_at is 'When the provider says the rate was quoted';
-comment on column public.currencies.checked_at is 'When we last accepted a rate from a provider';
+comment on column public.currencies.checked_at is 'When we last asked the providers successfully. Says nothing about the age of the rate';
 
 create table public.pricing_settings (
   id boolean primary key default true check (id),
@@ -69,14 +69,18 @@ select
   c.name as currency,
   coalesce(c.manual_price, c.price) as rate,
   c.manual_price is not null as is_manual,
-  case when c.manual_price is null then c.checked_at else c.manual_set_at end as as_of,
+  age.as_of,
+  -- A timestamp in the future is a provider mistake, apart from a few minutes of clock difference.
   coalesce(
-    case when c.manual_price is null then c.checked_at else c.manual_set_at end
-      > now() - make_interval(hours => s.max_rate_age_hours),
+    age.as_of > now() - make_interval(hours => s.max_rate_age_hours)
+      and age.as_of <= now() + interval '5 minutes',
     false
   ) as is_fresh
 from public.currencies c
-cross join public.pricing_settings s;
+cross join public.pricing_settings s
+cross join lateral (
+  select case when c.manual_price is null then c.quoted_at else c.manual_set_at end as as_of
+) age;
 
 create view public.plan_pricing with (security_invoker = true) as
 select
