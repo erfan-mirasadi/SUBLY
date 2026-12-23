@@ -1,6 +1,7 @@
 -- Official web prices and corrected copy, checked by hand on 2026-12-23.
--- Every plan starts as an inquiry. Turkish and US prices that depend on the account's country are
--- kept on record but stay ineligible until an admin confirms they apply.
+-- Every plan starts as an inquiry, so a price here is an estimate until an admin opens it for sale.
+-- Turkish prices apply to accounts that belong to Turkey, which the plan notes say. US prices are
+-- kept for comparison only.
 -- `price` and `is_available` only matter to the old storefront, which will show these as unavailable.
 
 insert into public.product (title, caption, slug, explanation, image_small_url, image_big_url) values (
@@ -294,16 +295,16 @@ insert into new_entries values
 پلن شنونده Go+ در ترکیه عرضه نشده است.
 اشتراک خودکار تمدید می‌شود و هر زمان می‌توانید تمدید را لغو کنید.', array[12]::smallint[]),
   ('photoshop', 'Photography 1 TB', 'فتوشاپ و لایت‌روم', 'Photoshop روی دسکتاپ و موبایل، Lightroom و Lightroom Classic، یک ترابایت فضای ابری', 'فعال‌سازی روی حساب شخصی خودتان انجام می‌شود و رمز عبور از شما نمی‌خواهیم.
-ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد.
+ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد؛ قیمت ترکیه فقط برای کسی است که واقعا در ترکیه از آن استفاده می‌کند.
 ورود روی دو دستگاه ممکن است و استفاده هم‌زمان روی یکی.', array[1, 12]::smallint[]),
   ('photoshop', 'Photoshop', 'فقط فتوشاپ', 'Photoshop روی دسکتاپ، وب و موبایل، Adobe Express Premium، ۱۰۰ گیگابایت فضای ابری', 'فعال‌سازی روی حساب شخصی خودتان انجام می‌شود و رمز عبور از شما نمی‌خواهیم.
-ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد.
+ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد؛ قیمت ترکیه فقط برای کسی است که واقعا در ترکیه از آن استفاده می‌کند.
 ورود روی دو دستگاه ممکن است و استفاده هم‌زمان روی یکی.', array[1, 12]::smallint[]),
   ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 'بیش از ۲۰ برنامه', 'Photoshop و Illustrator و Premiere و برنامه‌های دیگر، ۲۵ اعتبار هوش مصنوعی در ماه', 'فعال‌سازی روی حساب شخصی خودتان انجام می‌شود و رمز عبور از شما نمی‌خواهیم.
-ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد.
+ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد؛ قیمت ترکیه فقط برای کسی است که واقعا در ترکیه از آن استفاده می‌کند.
 ورود روی دو دستگاه ممکن است و استفاده هم‌زمان روی یکی.', array[1, 12]::smallint[]),
   ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 'همراه با هوش مصنوعی بیشتر', 'همه برنامه‌های Standard، چهار هزار اعتبار هوش مصنوعی در ماه، ۱۰۰ گیگابایت فضای ابری', 'فعال‌سازی روی حساب شخصی خودتان انجام می‌شود و رمز عبور از شما نمی‌خواهیم.
-ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد.
+ادوبی خرید از ایران را نمی‌پذیرد و کشور خرید باید با کشور اصلی استفاده یکی باشد؛ قیمت ترکیه فقط برای کسی است که واقعا در ترکیه از آن استفاده می‌کند.
 ورود روی دو دستگاه ممکن است و استفاده هم‌زمان روی یکی.', array[1, 12]::smallint[]),
   ('capcutpro', 'Pro', 'همه امکانات حرفه‌ای', 'همه قالب‌ها و امکانات Pro، ۱۲۰۰ اعتبار هوش مصنوعی در ماه، یک ترابایت فضا، تا پنج دستگاه', 'فعال‌سازی روی حساب شخصی خودتان انجام می‌شود و رمز عبور از شما نمی‌خواهیم.
 قیمت به کشور حساب شما بستگی دارد؛ قیمت ترکیه فقط برای حسابی است که واقعا در ترکیه ثبت شده باشد.
@@ -318,22 +319,22 @@ create temporary table new_options (
   is_eligible boolean, source_url text, note text
 ) on commit drop;
 insert into new_options values
-  ('chat-gpt', 'Go', 1, 'USD', 8, 0, true, 'https://chatgpt.com/pricing/', 'Tax is not stated on the pricing page; confirm at the first checkout'),
-  ('chat-gpt', 'Plus', 1, 'USD', 20, 0, true, 'https://chatgpt.com/pricing/', 'Tax is not stated on the pricing page; confirm at the first checkout'),
-  ('chat-gpt', 'Pro 100', 1, 'USD', 100, 0, true, 'https://chatgpt.com/pricing/', 'Tax is not stated on the pricing page; confirm at the first checkout'),
-  ('chat-gpt', 'Pro 200', 1, 'USD', 200, 0, true, 'https://chatgpt.com/pricing/', 'Tax is not stated on the pricing page; confirm at the first checkout'),
+  ('chat-gpt', 'Go', 1, 'USD', 6, 0, true, 'https://chatgpt.com/pricing/', 'Price shown in Turkey, tax included. It is 8 USD in the United States'),
+  ('chat-gpt', 'Plus', 1, 'USD', 20, 20, true, 'https://chatgpt.com/pricing/', 'OpenAI adds 20% tax to this plan for a Turkish billing address'),
+  ('chat-gpt', 'Pro 100', 1, 'USD', 100, 20, true, 'https://chatgpt.com/pricing/', 'OpenAI adds 20% tax to this plan for a Turkish billing address'),
+  ('chat-gpt', 'Pro 200', 1, 'USD', 200, 20, true, 'https://chatgpt.com/pricing/', 'OpenAI adds 20% tax to this plan for a Turkish billing address'),
   ('claude-ai', 'Pro', 1, 'USD', 20, 20, true, 'https://claude.com/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
   ('claude-ai', 'Pro', 12, 'USD', 200, 20, true, 'https://claude.com/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
   ('claude-ai', 'Max', 1, 'USD', 100, 20, true, 'https://claude.com/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
   ('claude-ai', 'Ultra', 1, 'USD', 200, 20, true, 'https://claude.com/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
   ('geminiPro', 'Google AI Plus', 1, 'USD', 4.99, 0, false, 'https://gemini.google/us/subscriptions/?hl=en', 'Applies only to an account that genuinely belongs to the United States'),
-  ('geminiPro', 'Google AI Plus', 1, 'TRY', 199.99, 0, false, 'https://gemini.google/subscriptions/', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('geminiPro', 'Google AI Plus', 1, 'TRY', 199.99, 0, true, 'https://gemini.google/subscriptions/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('geminiPro', 'Google AI Pro', 1, 'USD', 19.99, 0, false, 'https://gemini.google/us/subscriptions/?hl=en', 'Applies only to an account that genuinely belongs to the United States'),
-  ('geminiPro', 'Google AI Pro', 1, 'TRY', 869.99, 0, false, 'https://one.google.com/about/plans', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('geminiPro', 'Google AI Pro', 1, 'TRY', 869.99, 0, true, 'https://one.google.com/about/plans', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('geminiPro', 'Google AI Pro', 12, 'USD', 199.99, 0, false, 'https://one.google.com/intl/en_us/about/google-ai-plans/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('geminiPro', 'Google AI Pro', 12, 'TRY', 8699.99, 0, false, 'https://one.google.com/about/plans', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('geminiPro', 'Google AI Pro', 12, 'TRY', 8699.99, 0, true, 'https://one.google.com/about/plans', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('geminiPro', 'Google AI Ultra 5x', 1, 'USD', 99.99, 0, false, 'https://gemini.google/us/subscriptions/?hl=en', 'Applies only to an account that genuinely belongs to the United States'),
-  ('geminiPro', 'Google AI Ultra 5x', 1, 'TRY', 4749.99, 0, false, 'https://gemini.google/subscriptions/', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('geminiPro', 'Google AI Ultra 5x', 1, 'TRY', 4749.99, 0, true, 'https://gemini.google/subscriptions/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('apple', 'Plus', 1, 'USD', 8, 20, true, 'https://docs.grok.com/x-subscription/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
   ('apple', 'Plus', 12, 'USD', 80, 20, true, 'https://docs.grok.com/x-subscription/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
   ('apple', 'Premium', 1, 'USD', 30, 20, true, 'https://docs.grok.com/x-subscription/pricing', 'Official price excludes tax. 20% Turkish VAT assumed for a Turkish billing address; confirm at the first checkout'),
@@ -355,66 +356,66 @@ insert into new_options values
   ('netflix', 'Premium', 1, 'USD', 9.99, 0, true, 'https://help.netflix.com/en/node/24926/ir', 'Official Netflix price for accounts created in Iran'),
   ('netflix', 'Premium', 1, 'TRY', 499.99, 0, false, 'https://help.netflix.com/en/node/24926/tr', 'Applies only to an account that genuinely belongs to Turkey'),
   ('spotify', 'Individual', 1, 'USD', 12.99, 0, false, 'https://www.spotify.com/us/premium/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('spotify', 'Individual', 1, 'TRY', 115, 0, false, 'https://www.spotify.com/tr-tr/premium/', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('spotify', 'Individual', 1, 'TRY', 115, 0, true, 'https://www.spotify.com/tr-tr/premium/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('spotify', 'Duo', 1, 'USD', 18.99, 0, false, 'https://www.spotify.com/us/premium/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('spotify', 'Duo', 1, 'TRY', 159, 0, false, 'https://www.spotify.com/tr-tr/premium/', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('spotify', 'Duo', 1, 'TRY', 159, 0, true, 'https://www.spotify.com/tr-tr/premium/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('spotify', 'Family', 1, 'USD', 21.99, 0, false, 'https://www.spotify.com/us/premium/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('spotify', 'Family', 1, 'TRY', 199, 0, false, 'https://www.spotify.com/tr-tr/premium/', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('youtube', 'Premium', 1, 'TRY', 119.99, 0, false, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('youtube', 'Premium', 12, 'TRY', 1199.99, 0, false, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('youtube', 'Premium Family', 1, 'TRY', 239.99, 0, false, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('youtube', 'Premium Lite', 1, 'TRY', 79.99, 0, false, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('spotify', 'Family', 1, 'TRY', 199, 0, true, 'https://www.spotify.com/tr-tr/premium/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
+  ('youtube', 'Premium', 1, 'TRY', 119.99, 0, true, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
+  ('youtube', 'Premium', 12, 'TRY', 1199.99, 0, true, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
+  ('youtube', 'Premium Family', 1, 'TRY', 239.99, 0, true, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
+  ('youtube', 'Premium Lite', 1, 'TRY', 79.99, 0, true, 'https://www.youtube.com/premium?gl=TR&hl=en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('apple-music', 'Individual', 1, 'USD', 11.99, 0, false, 'https://www.apple.com/apple-music/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('apple-music', 'Individual', 1, 'TRY', 89.99, 0, false, 'https://www.apple.com/tr/apple-music/', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('apple-music', 'Individual', 1, 'TRY', 89.99, 0, true, 'https://www.apple.com/tr/apple-music/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('apple-music', 'Family', 1, 'USD', 19.99, 0, false, 'https://www.apple.com/apple-music/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('apple-music', 'Family', 1, 'TRY', 149.99, 0, false, 'https://www.apple.com/tr/apple-music/', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('apple-music', 'Family', 1, 'TRY', 149.99, 0, true, 'https://www.apple.com/tr/apple-music/', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('appletvplus', 'Apple TV', 1, 'USD', 14.99, 0, false, 'https://tv.apple.com/llms.txt', 'Applies only to an account that genuinely belongs to the United States'),
   ('appletvplus', 'Apple TV', 12, 'USD', 99, 0, false, 'https://tv.apple.com/llms.txt', 'Applies only to an account that genuinely belongs to the United States'),
-  ('appletvplus', 'iCloud+ 50 GB', 1, 'TRY', 49.99, 0, false, 'https://support.apple.com/en-us/108047', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('appletvplus', 'iCloud+ 50 GB', 1, 'TRY', 49.99, 0, true, 'https://support.apple.com/en-us/108047', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('Amazon-Prime-Video', 'Amazon Prime', 1, 'USD', 14.99, 0, false, 'https://www.amazon.com/amazonprime', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('Amazon-Prime-Video', 'Amazon Prime', 1, 'TRY', 99.9, 0, false, 'https://www.amazon.com.tr/prime', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('Amazon-Prime-Video', 'Amazon Prime', 1, 'TRY', 99.9, 0, true, 'https://www.amazon.com.tr/prime', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('Amazon-Prime-Video', 'Amazon Prime', 12, 'USD', 139, 0, false, 'https://www.amazon.com/amazonprime', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
   ('HBO-Max', 'Basic with Ads', 1, 'USD', 10.99, 0, false, 'https://help.hbomax.com/us/Answer/Detail/000002547', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('HBO-Max', 'Basic with Ads', 1, 'TRY', 199.9, 0, false, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('HBO-Max', 'Basic with Ads', 1, 'TRY', 199.9, 0, true, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('HBO-Max', 'Basic with Ads', 12, 'USD', 109.99, 0, false, 'https://help.hbomax.com/us/Answer/Detail/000002547', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('HBO-Max', 'Basic with Ads', 12, 'TRY', 1918.8, 0, false, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('HBO-Max', 'Basic with Ads', 12, 'TRY', 1918.8, 0, true, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('HBO-Max', 'Standard', 1, 'USD', 18.49, 0, false, 'https://help.hbomax.com/us/Answer/Detail/000002547', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('HBO-Max', 'Standard', 1, 'TRY', 259.9, 0, false, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('HBO-Max', 'Standard', 1, 'TRY', 259.9, 0, true, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('HBO-Max', 'Standard', 12, 'USD', 184.99, 0, false, 'https://help.hbomax.com/us/Answer/Detail/000002547', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('HBO-Max', 'Standard', 12, 'TRY', 2590.8, 0, false, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('HBO-Max', 'Standard', 12, 'TRY', 2590.8, 0, true, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('HBO-Max', 'Premium', 1, 'USD', 22.99, 0, false, 'https://help.hbomax.com/us/Answer/Detail/000002547', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('HBO-Max', 'Premium', 1, 'TRY', 349.9, 0, false, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('HBO-Max', 'Premium', 1, 'TRY', 349.9, 0, true, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('HBO-Max', 'Premium', 12, 'USD', 229.99, 0, false, 'https://help.hbomax.com/us/Answer/Detail/000002547', 'Applies only to an account that genuinely belongs to the United States. Tax is added'),
-  ('HBO-Max', 'Premium', 12, 'TRY', 3502.8, 0, false, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('HBO-Max', 'Premium', 12, 'TRY', 3502.8, 0, true, 'https://www.hbomax.com/tr/en', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('disneyPLus', 'Standard with Ads', 1, 'USD', 12.49, 0, false, 'https://www.disneyplus.com/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('disneyPLus', 'Standard with Ads', 1, 'TRY', 249.9, 0, false, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('disneyPLus', 'Standard with Ads', 12, 'TRY', 2499, 0, false, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('disneyPLus', 'Standard with Ads', 1, 'TRY', 249.9, 0, true, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
+  ('disneyPLus', 'Standard with Ads', 12, 'TRY', 2499, 0, true, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('disneyPLus', 'Premium', 1, 'USD', 21.49, 0, false, 'https://www.disneyplus.com/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('disneyPLus', 'Premium', 1, 'TRY', 449.9, 0, false, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('disneyPLus', 'Premium', 1, 'TRY', 449.9, 0, true, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
   ('disneyPLus', 'Premium', 12, 'USD', 214.99, 0, false, 'https://www.disneyplus.com/', 'Applies only to an account that genuinely belongs to the United States'),
-  ('disneyPLus', 'Premium', 12, 'TRY', 4499, 0, false, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('soundcloud', 'Artist', 12, 'TRY', 659.88, 0, false, 'https://checkout.soundcloud.com/artist', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('soundcloud', 'Artist Pro', 12, 'TRY', 1739.88, 0, false, 'https://checkout.soundcloud.com/artist', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('disneyPLus', 'Premium', 12, 'TRY', 4499, 0, true, 'https://www.disneyplus.com/tr-tr', 'Applies only to an account that genuinely belongs to Turkey. Consumer price, tax included'),
+  ('soundcloud', 'Artist', 12, 'TRY', 659.88, 20, true, 'https://checkout.soundcloud.com/artist', 'Applies only to an account that genuinely belongs to Turkey. SoundCloud does not say whether Turkish tax is included; 20% assumed'),
+  ('soundcloud', 'Artist Pro', 12, 'TRY', 1739.88, 20, true, 'https://checkout.soundcloud.com/artist', 'Applies only to an account that genuinely belongs to Turkey. SoundCloud does not say whether Turkish tax is included; 20% assumed'),
   ('photoshop', 'Photography 1 TB', 1, 'USD', 29.99, 0, false, 'https://www.adobe.com/creativecloud/photography/compare-plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('photoshop', 'Photography 1 TB', 1, 'TRY', 999, 0, false, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('photoshop', 'Photography 1 TB', 1, 'TRY', 999, 0, true, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('photoshop', 'Photography 1 TB', 12, 'USD', 239.88, 0, false, 'https://www.adobe.com/creativecloud/photography/compare-plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('photoshop', 'Photography 1 TB', 12, 'TRY', 8028, 0, false, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('photoshop', 'Photography 1 TB', 12, 'TRY', 8028, 0, true, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('photoshop', 'Photoshop', 1, 'USD', 34.49, 0, false, 'https://www.adobe.com/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('photoshop', 'Photoshop', 1, 'TRY', 1155.38, 0, false, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('photoshop', 'Photoshop', 1, 'TRY', 1155.38, 0, true, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('photoshop', 'Photoshop', 12, 'USD', 263.88, 0, false, 'https://www.adobe.com/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('photoshop', 'Photoshop', 12, 'TRY', 8868, 0, false, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('photoshop', 'Photoshop', 12, 'TRY', 8868, 0, true, 'https://www.adobe.com/tr/products/photoshop/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 1, 'USD', 82.49, 0, false, 'https://www.adobe.com/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 1, 'TRY', 2699, 0, false, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 1, 'TRY', 2699, 0, true, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 12, 'USD', 599.88, 0, false, 'https://www.adobe.com/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 12, 'TRY', 20388, 0, false, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('Adobe-Creative-Cloud', 'Creative Cloud Standard', 12, 'TRY', 20388, 0, true, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 1, 'USD', 104.99, 0, false, 'https://www.adobe.com/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 1, 'TRY', 3449, 0, false, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
+  ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 1, 'TRY', 3449, 0, true, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
   ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 12, 'USD', 779.88, 0, false, 'https://www.adobe.com/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to the United States'),
-  ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 12, 'TRY', 26388, 0, false, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('capcutpro', 'Pro', 1, 'TRY', 499.99, 0, false, 'https://www.capcut.com/pricing', 'Applies only to an account that genuinely belongs to Turkey. Reference price; tax is shown only after signing in'),
-  ('capcutpro', 'Pro', 12, 'TRY', 2999.99, 0, false, 'https://www.capcut.com/pricing', 'Applies only to an account that genuinely belongs to Turkey. Reference price; tax is shown only after signing in'),
-  ('canva', 'Canva Pro', 1, 'TRY', 240, 0, false, 'https://www.canva.com/tr_tr/pricing/', 'Applies only to an account that genuinely belongs to Turkey'),
-  ('canva', 'Canva Pro', 12, 'TRY', 1920, 0, false, 'https://www.canva.com/tr_tr/pricing/', 'Applies only to an account that genuinely belongs to Turkey');
+  ('Adobe-Creative-Cloud', 'Creative Cloud Pro', 12, 'TRY', 26388, 0, true, 'https://www.adobe.com/tr/creativecloud/plans.html', 'Applies only to an account that genuinely belongs to Turkey. Tax included'),
+  ('capcutpro', 'Pro', 1, 'TRY', 499.99, 20, true, 'https://www.capcut.com/pricing', 'Applies only to an account that genuinely belongs to Turkey. CapCut adds tax after signing in; 20% assumed'),
+  ('capcutpro', 'Pro', 12, 'TRY', 2999.99, 20, true, 'https://www.capcut.com/pricing', 'Applies only to an account that genuinely belongs to Turkey. CapCut adds tax after signing in; 20% assumed'),
+  ('canva', 'Canva Pro', 1, 'TRY', 240, 0, true, 'https://www.canva.com/tr_tr/pricing/', 'Applies only to an account that genuinely belongs to Turkey. Tax included outside the US and Canada'),
+  ('canva', 'Canva Pro', 12, 'TRY', 1920, 0, true, 'https://www.canva.com/tr_tr/pricing/', 'Applies only to an account that genuinely belongs to Turkey. Tax included outside the US and Canada');
 
 with entries as (
   insert into public.product_entry (product_id, model, description, features, info, region, need_login)

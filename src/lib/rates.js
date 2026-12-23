@@ -81,6 +81,9 @@ export async function refreshRates() {
 }
 
 export async function refreshRatesIfStale() {
+  // Preview deployments share the production database, so they must not move live prices.
+  if (process.env.VERCEL_ENV === "preview") return false;
+
   try {
     const { data, error } = await db.from("currencies").select("checked_at, last_error_at");
     if (error) throw new Error(error.message);
