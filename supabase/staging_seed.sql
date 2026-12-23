@@ -191,8 +191,7 @@ insert into public.product_entry (id, created_at, model, description, features, 
 (30, '2025-08-03T23:12:20.637923+00:00', 'پلن پریمیوم', 'دسترسی به همه محتوا', 'کیفیت فور‌کا، چهار کاربر، قابلیت کودک، دسترسی به همه محتوا', 'turkey', 30, null, null),
 (32, '2025-08-03T23:14:57.754853+00:00', 'پلن کامل', 'دسترسی به تمام آثار', 'فور‌کا، دسترسی به تمام آثار، چند دستگاه، بدون محدودیت دانلود', 'turkey', 31, null, null),
 (33, '2025-08-03T23:16:49.67063+00:00', 'پلن استاندارد', ' پیشنهاد هوشمند', 'تا ۶ پروفایل، اشتراک‌گذاری امن، پیشنهاد هوشمند، کنترل والدین', 'turkey', 32, null, null),
-(34, '2025-08-03T23:17:16.05845+00:00', 'پلن حرفه‌ای:', 'دسترسی چند دستگاه', 'فور‌کا، دانلود همیشگی، آرشیو کامل، دسترسی چند دستگاه', 'turkey', 32, null, null),
-(35, '2025-12-14T20:48:52.52322+00:00', 'permium', 'dfsfdskjfkjdsfd', 'sfsdahfi;sudakfd', 'sdf,sdnf,', 41, 'sdmfnbdsjhfds', true);
+(34, '2025-08-03T23:17:16.05845+00:00', 'پلن حرفه‌ای:', 'دسترسی چند دستگاه', 'فور‌کا، دانلود همیشگی، آرشیو کامل، دسترسی چند دستگاه', 'turkey', 32, null, null);
 select setval(pg_get_serial_sequence('public.product_entry','id'), (select max(id) from public.product_entry));
 insert into public.product_plans (id, created_at, title, price, state, discount_price, product_entry_id, is_available) overriding system value values
 (1, '2025-07-15T17:38:27.03107+00:00', '3', 95, 'outlet', 20, 1, true),
@@ -260,8 +259,7 @@ insert into public.product_plans (id, created_at, title, price, state, discount_
 (67, '2025-08-03T23:17:23.484058+00:00', '1', 200, null, null, 33, true),
 (68, '2025-08-03T23:17:42.474272+00:00', '3', 543, 'outlet', 122, 33, true),
 (69, '2025-08-03T23:17:56.835023+00:00', '1', 222, null, null, 34, true),
-(71, '2025-08-03T23:18:10.385241+00:00', '3', 523, null, null, 34, true),
-(72, '2025-12-14T20:49:26.288733+00:00', 'dajdas', 122, 'outlet', 11, 35, true);
+(71, '2025-08-03T23:18:10.385241+00:00', '3', 523, null, null, 34, true);
 select setval(pg_get_serial_sequence('public.product_plans','id'), (select max(id) from public.product_plans));
 insert into public.currencies (id, name, price, created_at) overriding system value values
 (1, 'USD', 120000, '2025-07-11T19:15:52.622281+00:00'),
