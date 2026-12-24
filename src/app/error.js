@@ -1,6 +1,6 @@
 "use client";
 import Button from "@/src/components/Button";
-import ContactLinks from "@/src/components/ContactLinks";
+import TelegramLink from "@/src/components/TelegramLink";
 
 export default function ErrorPage({ reset }) {
   return (
@@ -12,7 +12,7 @@ export default function ErrorPage({ reset }) {
       <Button type="button" onClick={reset}>
         تلاش دوباره
       </Button>
-      <ContactLinks slug="general" message="سلام، در سایت سابلی به خطا برخوردم." />
+      <TelegramLink slug="general" message="سلام، در سایت سابلی به خطا برخوردم." />
     </div>
   );
 }

@@ -1,16 +1,9 @@
 export const SITE_URL = "https://www.sably.ir";
 export const SITE_NAME = "سابلی";
 
-const PHONE = "905073542097";
-
 export const contact = {
-  telegram: (text) => messageLink(`https://t.me/+${PHONE}`, text),
-  whatsapp: (text) => messageLink(`https://wa.me/${PHONE}`, text),
+  telegram: (text) => `https://t.me/erfanmirasadi?text=${encodeURIComponent(text)}`,
 };
-
-function messageLink(url, text) {
-  return text ? `${url}?text=${encodeURIComponent(text)}` : url;
-}
 
 export const navigation = [
   { id: 1, title: "صفحه اصلی", url: "/" },

@@ -1,11 +1,11 @@
 import { FaClock } from "react-icons/fa";
 import Breadcrumbs from "@/src/components/Breadcrumbs";
-import ContactLinks from "@/src/components/ContactLinks";
+import TelegramLink from "@/src/components/TelegramLink";
 import Section from "@/src/components/section/Section";
 
 export const metadata = {
   title: "پشتیبانی و تماس",
-  description: "راه‌های تماس با پشتیبانی سابلی در تلگرام و واتساپ، و پاسخ پرسش‌های رایج درباره خرید اشتراک.",
+  description: "تماس با پشتیبانی سابلی در تلگرام و پاسخ پرسش‌های رایج درباره خرید اشتراک.",
   alternates: { canonical: "/support" },
 };
 
@@ -54,7 +54,7 @@ export default function SupportPage() {
           </p>
           <div>
             <h2 className="mb-3 text-sm text-[#ADA8C3]">پیام مستقیم</h2>
-            <ContactLinks slug="general" message="سلام، از سایت سابلی پیام می‌دهم." />
+            <TelegramLink slug="general" message="سلام، از سایت سابلی پیام می‌دهم." />
           </div>
         </div>
 

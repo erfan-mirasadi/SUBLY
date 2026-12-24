@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import ContactLinks from "@/src/components/ContactLinks";
+import TelegramLink from "@/src/components/TelegramLink";
 import Section from "@/src/components/section/Section";
 import { formatDate, formatToman } from "@/src/lib/format";
 import { getOrder, getPaymentInstructions } from "@/src/lib/orders";
@@ -76,7 +76,7 @@ export default async function OrderPage({ params, searchParams }) {
           )}
         </div>
         <div className="mt-6">
-          <ContactLinks slug="general" message={`سلام، درباره سفارش ${order.code} سوال دارم.`} />
+          <TelegramLink slug="general" message={`سلام، درباره سفارش ${order.code} سوال دارم.`} />
         </div>
       </div>
     </Section>

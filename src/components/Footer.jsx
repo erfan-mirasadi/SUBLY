@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCatalog } from "@/src/lib/catalog";
-import ContactLinks from "./ContactLinks";
+import TelegramLink from "./TelegramLink";
 
 export default async function Footer() {
   const { categories, companies } = await getCatalog();
@@ -31,7 +31,7 @@ export default async function Footer() {
             به دادن رمز عبور.
           </p>
           <div className="max-w-xs">
-            <ContactLinks message="سلام، از سایت سابلی پیام می‌دهم." />
+            <TelegramLink message="سلام، از سایت سابلی پیام می‌دهم." />
           </div>
         </div>
         {columns.map(({ title, links }) => (
