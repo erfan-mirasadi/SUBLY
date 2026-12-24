@@ -18,6 +18,7 @@ export default function AddToCartButton({ product, plan }) {
     const { slug, name, image } = product;
     setQuantity({ id: plan.id, slug, name, image, model: plan.model, months: plan.months }, 1);
     countInterest("plan_select", slug);
+    document.getElementById("cart").showModal();
   };
 
   return (

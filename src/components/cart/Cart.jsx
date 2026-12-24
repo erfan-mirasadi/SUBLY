@@ -39,6 +39,7 @@ export default function Cart({ prices }) {
 
       <dialog
         ref={drawer}
+        id="cart"
         onClick={(event) => event.target === event.currentTarget && close()}
         aria-label="سبد خرید"
         className="cart-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[400px] rounded-l-3xl border-l border-white/10 bg-black/70 text-white shadow-lg shadow-white/10 backdrop-blur-sm"
