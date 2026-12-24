@@ -263,6 +263,10 @@
   background: rgb(0 0 0 / 0.5);
 }
 
+html:has(.cart-drawer[open]) {
+  overflow: hidden;
+}
+
 .cart-drawer[open] {
   animation: slide-in 0.3s ease-out;
 }

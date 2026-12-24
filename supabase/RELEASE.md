@@ -25,7 +25,7 @@ is only used by the new one.
 Choose **Run without RLS** when the editor asks: the files switch row level security on themselves.
 
 Check: `/`, `/products`, two product pages, a category page, `/support`, `/sitemap.xml`. Prices or
-«استعلام قیمت» are shown, pictures load, and a Telegram button opens the right chat and message.
+«استعلام قیمت» are shown, pictures load, and the checkout's Telegram button opens the right chat and message.
 
 `091_lock_down_access` is already on production. `090_baseline` and `staging_seed.sql` never go there.
 The admin panel is a separate deploy with its own steps, and every plan stays an inquiry until it is

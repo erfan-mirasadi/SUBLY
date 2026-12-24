@@ -4,7 +4,7 @@ export const toPersianNumbers = (value) =>
 const persianNumber = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 });
 const persianDate = new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" });
 
-export const formatNumber = (value) => persianNumber.format(value);
+export const formatNumber = (value) => persianNumber.format(value).replaceAll("٬", ",");
 export const formatToman = (value) => `${formatNumber(value)} تومان`;
 export const formatDate = (value) => persianDate.format(new Date(value));
 

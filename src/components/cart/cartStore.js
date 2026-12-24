@@ -32,7 +32,15 @@ function subscribe(notify) {
 
 export const useCart = () => useSyncExternalStore(subscribe, getItems, () => EMPTY);
 
-export const addToCart = (item) =>
-  setItems([...getItems().filter(({ id }) => id !== item.id), item]);
+/** Adds the item when it is new and removes it at zero. */
+export function setQuantity(item, quantity) {
+  const items = getItems();
+  const next = items.some(({ id }) => id === item.id) ? items : [...items, item];
+  setItems(
+    next
+      .map((other) => (other.id === item.id ? { ...other, quantity } : other))
+      .filter((other) => other.quantity > 0)
+  );
+}
 export const removeFromCart = (id) => setItems(getItems().filter((item) => item.id !== id));
 export const clearCart = () => setItems(EMPTY);

@@ -37,15 +37,16 @@ price = cost + markup % + buffer %, at least the minimum profit, rounded up to 1
 
 ## Orders
 
-For now every purchase happens on Telegram: the button on a plan opens the chat with the product, plan,
-period, price and link already written. The site has no cart, checkout, order tracking or customer accounts.
+For now every purchase is settled on Telegram. Plans go into a cart kept in the visitor's browser, and
+`/checkout` opens the chat with the whole list, quantities and prices already written. Nothing is stored
+or charged on the site, and there are no customer accounts.
 
 The full order flow is kept but switched off. Next.js ignores folders that start with an underscore, so
 its pages and server actions are not part of the build. To bring it back:
 
-1. Rename `src/app/_checkout` to `checkout` and `src/app/_order` to `order`.
-2. Remove `/checkout` and `/order` from the redirects in `next.config.mjs`.
-3. Put `Cart` back in `NavBar`, `Toaster` from `sonner` in the layout, and `addToCart` on the plan card.
+1. Replace `src/app/checkout` with `src/app/_checkout`, and rename `src/app/_order` to `order`.
+2. Remove `/order` from the redirects in `next.config.mjs`, and put `Toaster` from `sonner` in the layout.
+3. Teach `create_order` about quantities; it sells one of each plan.
 
 Its steps: order → review by an admin → payment instructions → receipt → payment confirmed → activation → done.
 Customer passwords are never asked for or stored.

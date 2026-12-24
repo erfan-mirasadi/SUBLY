@@ -111,6 +111,16 @@ export async function getFeaturedProducts() {
   return FEATURED.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 }
 
+/** What the cart needs to price the plans a visitor picked earlier. */
+export async function getPlanPrices() {
+  const { products } = await getCatalog();
+  return Object.fromEntries(
+    products
+      .flatMap((product) => product.plans)
+      .map(({ id, price, estimate }) => [id, { price, estimate }])
+  );
+}
+
 /** Uncached on purpose: checkout must show exactly what the database will charge. */
 export async function getSellablePrices() {
   const plans = await rows(

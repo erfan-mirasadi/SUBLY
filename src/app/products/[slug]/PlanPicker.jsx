@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
-import { countInterest } from "@/src/lib/interest";
 import { formatPeriod } from "@/src/lib/format";
 import PlanCard from "./PlanCard";
 
 export default function PlanPicker({ product }) {
   const periods = [...new Set(product.plans.map((plan) => plan.months))];
+  const models = [...new Set(product.plans.map((plan) => plan.model))];
   const [selected, setSelected] = useState(periods[0]);
 
   return (
@@ -29,10 +29,7 @@ export default function PlanPicker({ product }) {
               key={months}
               type="button"
               aria-pressed={months === selected}
-              onClick={() => {
-                setSelected(months);
-                countInterest("plan_select", product.slug);
-              }}
+              onClick={() => setSelected(months)}
               className="relative h-14 flex-1 cursor-pointer rounded-md text-sm font-medium text-white/80 transition-colors duration-300 hover:text-white"
             >
               {formatPeriod(months)}
@@ -41,15 +38,17 @@ export default function PlanPicker({ product }) {
         </div>
       )}
       <div className="mt-10 flex flex-wrap justify-center gap-4">
-        {product.plans.map((plan, index) => (
-          <PlanCard
-            key={plan.id}
-            plan={plan}
-            product={product}
-            index={index}
-            hidden={plan.months !== selected}
-          />
-        ))}
+        {/* Keyed by model, so a card stays in place and its price counts up or down to the new period. */}
+        {product.plans
+          .filter((plan) => plan.months === selected)
+          .map((plan) => (
+            <PlanCard
+              key={plan.model}
+              plan={plan}
+              product={product}
+              index={models.indexOf(plan.model)}
+            />
+          ))}
       </div>
     </>
   );

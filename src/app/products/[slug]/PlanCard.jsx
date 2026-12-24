@@ -1,7 +1,8 @@
+import { useState } from "react";
+import CountUp from "react-countup";
 import { FaCheckCircle } from "react-icons/fa";
-import TelegramButton from "@/src/components/TelegramButton";
+import AddToCartButton from "@/src/components/cart/AddToCartButton";
 import { formatDate, formatNumber, formatOfficialPrice, formatPeriod } from "@/src/lib/format";
-import { purchaseMessage } from "@/src/lib/purchaseMessage";
 
 const titleColors = [
   "text-[#ffd294]",
@@ -11,28 +12,37 @@ const titleColors = [
   "text-[#dffaff]",
 ];
 
-export default function PlanCard({ plan, product, index, hidden }) {
+export default function PlanCard({ plan, product, index }) {
+  const price = plan.price ?? plan.estimate;
+  // CountUp only animates while its start stays the same; preserveValue then counts from the last price.
+  const [firstPrice] = useState(price);
+
   return (
     <article
-      hidden={hidden}
-      className="flex w-full flex-col rounded-2xl border border-white/13 bg-[#0E0C15]/80 p-5 transition duration-300 ease-in-out not-hover:shadow-none hover:-translate-y-1 hover:shadow-lg hover:shadow-gray-100/10 sm:w-72 [&[hidden]]:hidden"
+      className="flex w-full flex-col rounded-2xl border border-white/13 bg-[#0E0C15]/80 p-5 transition duration-300 ease-in-out not-hover:shadow-none hover:-translate-y-1 hover:shadow-lg hover:shadow-gray-100/10 sm:w-72 xl:w-77"
     >
       <h2 dir="auto" className={`text-right text-2xl font-extrabold ${titleColors[index % titleColors.length]}`}>
         {plan.model}
       </h2>
       <p className="my-3 text-sm leading-6 text-[#ADA8C3]">{plan.description}</p>
 
-      <div className="flex min-h-32 flex-col items-center justify-center text-center">
-        {plan.price || plan.estimate ? (
+      <div className="@container flex min-h-44 flex-col items-center justify-center text-center">
+        {price ? (
           <>
-            <p className="text-3xl font-bold">
-              {plan.estimate && <span className="text-sm font-normal">حدود </span>}
-              {formatNumber(plan.price ?? plan.estimate)}
+            {plan.estimate && <p className="mb-2 text-sm text-gray-400">حدود</p>}
+            <p className="text-[min(4.5rem,17cqw)] leading-none font-bold">
+              <CountUp
+                start={firstPrice}
+                end={price}
+                duration={1}
+                useEasing={false}
+                preserveValue
+                formattingFn={formatNumber}
+              />
             </p>
-            <p className="mt-2 text-sm text-[#ADA8C3]">تومان، {formatPeriod(plan.months)}</p>
-            {plan.estimate && (
-              <p className="mt-1 text-xs text-[#C4B5FD]">قیمت نهایی پس از استعلام</p>
-            )}
+            <p className="mt-2 rounded-md bg-gradient-to-r from-purple-900/5 via-blue-900/5 p-2 text-base text-gray-400 shadow-xl shadow-gray-700/10 md:text-[1.2rem]">
+              تومان، {formatPeriod(plan.months)}
+            </p>
           </>
         ) : (
           <p className="text-2xl font-bold">
@@ -69,9 +79,7 @@ export default function PlanCard({ plan, product, index, hidden }) {
       )}
 
       <div className="my-5">
-        <TelegramButton slug={product.slug} message={purchaseMessage(product, plan)}>
-          {plan.price ? "خرید در تلگرام" : "استعلام در تلگرام"}
-        </TelegramButton>
+        <AddToCartButton product={product} plan={plan} />
       </div>
 
       <ul className="space-y-2">

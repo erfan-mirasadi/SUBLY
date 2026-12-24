@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Button from "../../Button";
-import PriceTag from "../../PriceTag";
 import Heading from "../../ui/Heading";
+import { formatNumber } from "@/src/lib/format";
 
 export default function HeroProductCarousel({ products }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -17,6 +17,7 @@ export default function HeroProductCarousel({ products }) {
   }, [products.length]);
 
   const current = products[currentIndex];
+  const price = current.priceFrom ?? current.estimateFrom;
   // Only the visible cover and its neighbours are downloaded; the rest wait for their turn.
   const isNearby = (index) => {
     const distance = Math.abs(index - currentIndex);
@@ -44,8 +45,20 @@ export default function HeroProductCarousel({ products }) {
         <Heading title={current.name} tag={current.caption} className="md:scale-125" />
 
         <div className="flex flex-col items-center gap-5">
-          <div className="rounded-2xl border border-white/10 px-5 py-3 text-lg backdrop-blur-xs md:text-2xl">
-            <PriceTag product={current} />
+          <div className="rounded-2xl border border-white/10 p-3 text-base shadow-md backdrop-blur-xs md:text-xl lg:text-2xl">
+            {price ? (
+              <>
+                <p className="mb-1 text-xs opacity-60 md:text-sm">
+                  {current.priceFrom ? "شروع قیمت از" : "شروع قیمت حدود"}
+                </p>
+                <p>
+                  <span className="font-extrabold opacity-80">{formatNumber(price)}</span>{" "}
+                  <span className="text-xs opacity-65 md:text-sm">تومان</span>
+                </p>
+              </>
+            ) : (
+              "استعلام قیمت"
+            )}
           </div>
           <Button href={`/products/${current.slug}`}>مشاهده محصول</Button>
         </div>

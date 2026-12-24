@@ -14,8 +14,8 @@ const nextConfig = {
   },
   redirects: async () => [
     { source: "/contactUs", destination: "/support", permanent: true },
-    // Orders are taken on Telegram for now, so old account, cart and order links lead to the plans.
-    ...["/login", "/profile/:path*", "/success", "/checkout", "/order/:path*"].map((source) => ({
+    // Orders are taken on Telegram for now, so old account and order links lead to the plans.
+    ...["/login", "/profile/:path*", "/success", "/order/:path*"].map((source) => ({
       source,
       destination: "/products",
       permanent: false,

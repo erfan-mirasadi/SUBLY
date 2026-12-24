@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
+import Cart from "../cart/Cart";
 import DropdownNavigator from "./DropdownNavigator";
 import Menu from "./Menu";
 import NavItem from "./NavItem";
 import SearchBar from "./SearchBar";
-import { getCatalog } from "@/src/lib/catalog";
+import { getCatalog, getPlanPrices } from "@/src/lib/catalog";
 import { navigation } from "@/src/lib/site";
 
 const toLinks = (path, items) =>
@@ -42,7 +43,10 @@ export default async function NavBar() {
             )
           )}
         </nav>
-        <SearchBar items={searchItems} />
+        <div className="flex items-center gap-2">
+          <Cart prices={await getPlanPrices()} />
+          <SearchBar items={searchItems} />
+        </div>
       </div>
     </header>
   );
