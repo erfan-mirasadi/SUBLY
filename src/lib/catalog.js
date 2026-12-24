@@ -104,12 +104,16 @@ export async function getProduct(slug) {
   return products.find((product) => product.slug === slug);
 }
 
-const FEATURED = ["chat-gpt", "claude-ai", "geminiPro", "apple", "spotify", "youtube"];
-
-export async function getFeaturedProducts() {
+async function pickProducts(slugs) {
   const { products } = await getCatalog();
-  return FEATURED.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
+  return slugs.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 }
+
+export const getFeaturedProducts = () =>
+  pickProducts(["chat-gpt", "claude-ai", "geminiPro", "apple", "spotify", "youtube"]);
+
+export const getRoadMapProducts = () =>
+  pickProducts(["appletvplus", "netflix", "HBO-Max", "spotify", "claude-ai", "chat-gpt"]);
 
 /** What the cart needs to price the plans a visitor picked earlier. */
 export async function getPlanPrices() {

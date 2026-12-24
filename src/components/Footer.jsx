@@ -3,14 +3,11 @@ import { getCatalog } from "@/src/lib/catalog";
 import TelegramLink from "./TelegramLink";
 
 export default async function Footer() {
-  const { categories, companies } = await getCatalog();
+  const { categories } = await getCatalog();
   const columns = [
     {
       title: "دسته‌بندی‌ها",
-      links: [
-        ...categories.map((c) => ({ title: c.title, url: `/category/${c.slug}` })),
-        ...companies.map((c) => ({ title: c.title, url: `/company/${c.slug}` })),
-      ],
+      links: categories.map((c) => ({ title: c.title, url: `/category/${c.slug}` })),
     },
     {
       title: "سابلی",

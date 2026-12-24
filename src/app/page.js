@@ -13,7 +13,7 @@ export default async function Home() {
     <div className="-mt-[4.75rem] overflow-hidden pt-[4.75rem] lg:-mt-[5.25rem] lg:pt-[5.25rem]">
       <Hero products={products} />
       <Products products={products} />
-      <RoadMap products={products} />
+      <RoadMap />
     </div>
   );
 }

@@ -42,7 +42,7 @@ export default function HeroProductCarousel({ products }) {
       <div className="absolute inset-0 bg-black/70" />
 
       <div className="relative flex h-full flex-col items-center justify-between px-6 pt-8 pb-16 text-center">
-        <Heading title={current.name} tag={current.caption} className="md:scale-125" />
+        <Heading title={current.name} tag={current.caption} className="font-extrabold opacity-80 md:scale-145" />
 
         <div className="flex flex-col items-center gap-5">
           <div className="rounded-2xl border border-white/10 p-3 text-base shadow-md backdrop-blur-xs md:text-xl lg:text-2xl">
