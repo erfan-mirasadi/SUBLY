@@ -22,21 +22,21 @@ export default function PlanCard({ plan, product, index }) {
 
   return (
     <article
-      className="flex w-full flex-col rounded-2xl border border-white/13 bg-[#0E0C15]/80 p-5 transition duration-300 ease-in-out not-hover:shadow-none hover:-translate-y-1 hover:shadow-lg hover:shadow-gray-100/10 sm:w-72 xl:w-77"
+      className="flex w-full flex-col rounded-2xl border border-white/13 bg-[#0E0C15]/80 p-5 transition-[translate,box-shadow] duration-300 ease-in-out not-hover:shadow-none hover:-translate-y-1 hover:shadow-lg hover:shadow-gray-100/10 sm:w-72 xl:w-77"
     >
       <h2 dir="auto" className={`text-right text-2xl font-extrabold ${titleColors[index % titleColors.length]}`}>
         {plan.model}
       </h2>
       <p className="my-3 text-sm leading-6 text-[#ADA8C3]">{plan.description}</p>
 
-      <div className="@container flex min-h-44 flex-col items-center justify-center text-center">
+      <div className="flex min-h-44 flex-col items-center justify-center text-center">
         {price ? (
           <>
             {plan.oldPrice && (
               <s className="mb-2 text-sm text-gray-400 md:text-xl">{formatToman(plan.oldPrice)}</s>
             )}
             {plan.estimate && <p className="mb-2 text-sm text-gray-400">حدود</p>}
-            <p className="text-[min(4.5rem,17cqw)] leading-none font-bold">
+            <p className="text-[min(4.5rem,13.5vw)] leading-none font-bold text-white sm:text-[2.6rem] xl:text-[2.8rem]">
               <AnimatedPrice value={price} />
             </p>
             <p className="mt-2 rounded-md bg-gradient-to-r from-purple-900/5 via-blue-900/5 p-2 text-base text-gray-400 shadow-xl shadow-gray-700/10 md:text-[1.2rem]">
