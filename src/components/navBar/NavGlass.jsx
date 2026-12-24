@@ -12,13 +12,13 @@ const displacementMap = `data:image/svg+xml,${encodeURIComponent(`
 
 // Each colour bends by a different amount, which gives the glass its blue and orange fringes.
 const channels = [
-  { name: "red", scale: -60, matrix: "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" },
-  { name: "green", scale: -48, matrix: "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" },
+  { name: "red", scale: -80, matrix: "1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" },
+  { name: "green", scale: -58, matrix: "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" },
   { name: "blue", scale: -36, matrix: "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" },
 ];
 
-// Keeps the menu readable over a white image without losing the glow of darker ones.
-const dimHighlights = "0 .3 .42 .46";
+// Brightens dark parts of the page so their colours glow through, and holds white back so the menu stays readable.
+const glow = "0 .37 .6 .7 .66";
 
 export default function NavGlass() {
   return (
@@ -41,15 +41,15 @@ export default function NavGlass() {
           <feBlend in="red" in2="green" mode="screen" />
           <feBlend in2="blue" mode="screen" />
           <feComponentTransfer>
-            <feFuncR type="table" tableValues={dimHighlights} />
-            <feFuncG type="table" tableValues={dimHighlights} />
-            <feFuncB type="table" tableValues={dimHighlights} />
+            <feFuncR type="table" tableValues={glow} />
+            <feFuncG type="table" tableValues={glow} />
+            <feFuncB type="table" tableValues={glow} />
           </feComponentTransfer>
         </filter>
       </svg>
       {/* Safari and Firefox can't draw an SVG filter here. Only Chromium knows app-region, so they keep the plain
           blur. The glass starts above the screen because its top rim lets a sharp strip of the page through. */}
-      <div className="absolute inset-x-0 -top-6 bottom-0 -z-10 bg-[#0E0C15]/20 backdrop-blur-md backdrop-brightness-60 supports-[app-region:drag]:backdrop-filter-[url(#nav-glass)_blur(12px)]" />
+      <div className="absolute inset-x-0 -top-6 bottom-0 -z-10 bg-[#0E0C15]/10 backdrop-blur-md backdrop-brightness-70 backdrop-saturate-200 supports-[app-region:drag]:backdrop-filter-[url(#nav-glass)_blur(10px)_saturate(1.35)]" />
     </>
   );
 }

@@ -36,7 +36,7 @@ export default async function NavBar() {
             priority
           />
         </Link>
-        <nav aria-label="منوی اصلی" className="hidden items-center md:flex">
+        <nav aria-label="منوی اصلی" className="hidden items-center text-shadow-[0_0_6px_black] md:flex">
           {items.map((item) =>
             item.links ? (
               <DropdownNavigator key={item.id} item={item} />
