@@ -6,7 +6,7 @@ const Heading = ({ as: Title = "h2", className, title, text, tag }) => {
       className={`${className} max-w-[50rem] mx-auto m-12 lg:mb-20 text-center font-vazirmatn`}
     >
       {tag && (
-        <TagLine className="mb-4 md:justify-center font-vazirmatn">
+        <TagLine className="mb-4 justify-center font-vazirmatn">
           {tag}
         </TagLine>
       )}

@@ -2,7 +2,13 @@ import { useState } from "react";
 import CountUp from "react-countup";
 import { FaCheckCircle } from "react-icons/fa";
 import AddToCartButton from "@/src/components/cart/AddToCartButton";
-import { formatDate, formatNumber, formatOfficialPrice, formatPeriod } from "@/src/lib/format";
+import {
+  formatDate,
+  formatNumber,
+  formatOfficialPrice,
+  formatPeriod,
+  formatToman,
+} from "@/src/lib/format";
 
 const titleColors = [
   "text-[#ffd294]",
@@ -29,6 +35,9 @@ export default function PlanCard({ plan, product, index }) {
       <div className="@container flex min-h-44 flex-col items-center justify-center text-center">
         {price ? (
           <>
+            {plan.oldPrice && (
+              <s className="mb-2 text-sm text-gray-400 md:text-xl">{formatToman(plan.oldPrice)}</s>
+            )}
             {plan.estimate && <p className="mb-2 text-sm text-gray-400">حدود</p>}
             <p className="text-[min(4.5rem,17cqw)] leading-none font-bold">
               <CountUp
@@ -44,10 +53,13 @@ export default function PlanCard({ plan, product, index }) {
               تومان، {formatPeriod(plan.months)}
             </p>
           </>
+        ) : plan.status === "unavailable" ? (
+          <>
+            <p className="text-[1.8rem] leading-none font-bold text-red-400 md:text-[2.5rem]">ناموجود</p>
+            <p className="mt-2 text-sm text-gray-400">موقتاً در دسترس نیست</p>
+          </>
         ) : (
-          <p className="text-2xl font-bold">
-            {plan.status === "unavailable" ? "ناموجود" : "استعلام قیمت"}
-          </p>
+          <p className="text-2xl font-bold">استعلام قیمت</p>
         )}
       </div>
 

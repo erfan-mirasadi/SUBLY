@@ -2,7 +2,7 @@ import RoadMapCricle from "./RoadMapCircle";
 import RoadMapCards from "./RoadMapCards";
 import Section from "../../section/Section";
 import Link from "next/link";
-import { getRoadMapProducts } from "@/src/lib/catalog";
+import { getFeaturedProducts } from "@/src/lib/catalog";
 import Heading from "../../ui/Heading";
 
 const RoadMapText =
@@ -27,7 +27,7 @@ const RoadMapContent = [
 ];
 
 async function RoadMap() {
-  const RoadMapApps = await getRoadMapProducts();
+  const RoadMapApps = await getFeaturedProducts();
   return (
     <Section crosses>
       <div className="max-w-6xl mx-auto px-5 md:px-10 lg:px-15 xl:max-w-7xl lg:flex min-h-[600px] lg:min-h-[700px] py-12 lg:py-16">

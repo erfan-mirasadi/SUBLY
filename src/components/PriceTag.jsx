@@ -1,21 +1,20 @@
 import { formatToman } from "@/src/lib/format";
 
 export default function PriceTag({ product }) {
-  const price = product.priceFrom ?? product.estimateFrom;
-  if (!price) {
-    const isUnavailable =
-      product.plans.length > 0 && product.plans.every((plan) => plan.status === "unavailable");
-    return (
-      <span className="font-vazirmatn text-sm text-[#C4B5FD]">
-        {isUnavailable ? "ناموجود" : "استعلام قیمت"}
-      </span>
+  if (!product.price) {
+    return product.isUnavailable ? (
+      <span className="text-sm font-bold text-red-400">ناموجود</span>
+    ) : (
+      <span className="text-sm text-[#C4B5FD]">استعلام قیمت</span>
     );
   }
 
   return (
-    <span className="font-vazirmatn font-bold text-white/80">
-      <span className="text-xs font-normal">{product.priceFrom ? "از " : "حدود "}</span>
-      {formatToman(price)}
+    <span className="flex flex-wrap items-baseline justify-center gap-x-1.5">
+      <span className="font-bold text-white/80">{formatToman(product.price)}</span>
+      {product.oldPrice && (
+        <s className="text-[0.75em] text-[#ADA8C3]">{formatToman(product.oldPrice)}</s>
+      )}
     </span>
   );
 }

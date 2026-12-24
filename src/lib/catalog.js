@@ -25,6 +25,7 @@ function toPlan(plan, entry, options) {
     status: plan.status === "available" && !plan.is_sellable ? "inquiry" : plan.status,
     price: plan.is_sellable ? plan.selling_price : null,
     estimate: plan.status === "inquiry" && plan.rate_is_fresh ? plan.selling_price : null,
+    oldPrice: plan.list_price > plan.selling_price ? plan.list_price : null,
     officialPrices: options
       .filter((option) => option.plan_id === plan.plan_id)
       .map((option) => ({
@@ -39,7 +40,7 @@ function toPlan(plan, entry, options) {
   };
 }
 
-const lowest = (prices) => (prices.length ? Math.min(...prices) : null);
+const priceOf = (plan) => plan.price ?? plan.estimate;
 
 async function loadCatalog() {
   // First, so a page is never rebuilt with a rate that is about to be replaced.
@@ -74,11 +75,13 @@ async function loadCatalog() {
         .filter((plan) => entries.has(plan.entry_id))
         .sort((a, b) => a.months - b.months || a.entry_id - b.entry_id)
         .map((plan) => toPlan(plan, entries.get(plan.entry_id), options));
+      const [cheapest] = productPlans.filter(priceOf).sort((a, b) => priceOf(a) - priceOf(b));
 
       return {
         id: product.id,
         slug: product.slug,
         title,
+        type: product.type,
         name: shortTitle(title),
         caption: product.caption?.trim() ?? "",
         explanation: toLines(product.explanation),
@@ -87,8 +90,10 @@ async function loadCatalog() {
         categoryId: product.category_id,
         companyId: product.company_id,
         plans: productPlans,
-        priceFrom: lowest(productPlans.map((plan) => plan.price).filter(Boolean)),
-        estimateFrom: lowest(productPlans.map((plan) => plan.estimate).filter(Boolean)),
+        price: cheapest ? priceOf(cheapest) : null,
+        oldPrice: cheapest ? cheapest.oldPrice : null,
+        isUnavailable:
+          productPlans.length > 0 && productPlans.every((plan) => plan.status === "unavailable"),
       };
     }),
   };
@@ -109,10 +114,10 @@ async function pickProducts(slugs) {
   return slugs.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
 }
 
-export const getFeaturedProducts = () =>
-  pickProducts(["chat-gpt", "claude-ai", "geminiPro", "apple", "spotify", "youtube"]);
+export const getSliderProducts = () =>
+  pickProducts(["apple-music", "HBO-Max", "apple", "chat-gpt"]);
 
-export const getRoadMapProducts = () =>
+export const getFeaturedProducts = () =>
   pickProducts(["appletvplus", "netflix", "HBO-Max", "spotify", "claude-ai", "chat-gpt"]);
 
 /** What the cart needs to price the plans a visitor picked earlier. */
@@ -121,7 +126,7 @@ export async function getPlanPrices() {
   return Object.fromEntries(
     products
       .flatMap((product) => product.plans)
-      .map(({ id, price, estimate }) => [id, { price, estimate }])
+      .map(({ id, price, estimate, oldPrice }) => [id, { price, estimate, oldPrice }])
   );
 }
 

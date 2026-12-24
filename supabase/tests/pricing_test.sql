@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(42);
+select plan(47);
 
 insert into currencies (name, price, quoted_at) values ('USD', 200000, now()), ('TRY', 4000, now())
   on conflict (name) do update set price = excluded.price, quoted_at = excluded.quoted_at, manual_price = null;
@@ -53,6 +53,16 @@ select is(pg_temp.sell(9001), 3999999::numeric, 'manual price is used as is');
 select is((select profit_toman from plan_pricing where plan_id = 9001), -1::numeric, 'a loss-making manual price shows as a loss');
 update product_plans set price_override = null, markup_pct = null where id = 9001;
 update product set markup_pct = null where id = 9001;
+
+update product_plans set state = 'outlet', discount_price = 1480000 where id = 9001;
+select is(pg_temp.sell(9001), 3000000::numeric, 'a discount comes off the price');
+select is((select list_price from plan_pricing where plan_id = 9001), 4480000::numeric, 'the price before the discount stays visible');
+select is((select profit_toman from plan_pricing where plan_id = 9001), -1000000::numeric, 'a discount below cost shows as a loss');
+update product_plans set state = null where id = 9001;
+select is(pg_temp.sell(9001), 4480000::numeric, 'a discount only counts while the plan is an outlet');
+update product_plans set state = 'outlet', discount_price = 4480000 where id = 9001;
+select is(pg_temp.sell(9001), 4480000::numeric, 'a discount as large as the price is ignored');
+update product_plans set state = null, discount_price = null where id = 9001;
 
 insert into plan_purchase_options (plan_id, currency, price, tax_pct, is_eligible, source_url, verified_at)
   values (9001, 'TRY', 900, 0, false, 'https://example.com/tr', current_date);

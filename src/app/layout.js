@@ -10,7 +10,7 @@ const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-va
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 
 const description =
-  "خرید اشتراک ChatGPT، Claude، Gemini، اسپاتیفای، یوتیوب پرمیوم و نتفلیکس روی حساب شخصی خودتان، با قیمت تومانی بر پایه نرخ روز.";
+  "پلتفرم مدیریت اشتراک‌های دیجیتال. خرید اشتراک ChatGPT، Claude، Gemini، اسپاتیفای، یوتیوب پرمیوم و نتفلیکس با قیمت تومانی بر پایه نرخ روز.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,6 +19,7 @@ export const metadata = {
     template: "%s | سابلی",
   },
   description,
+  keywords: ["اشتراک دیجیتال", "سابلی", "خرید اشتراک", "Apple Music", "Spotify", "YouTube"],
   applicationName: SITE_NAME,
   manifest: "/manifest.json",
   appleWebApp: { capable: true, statusBarStyle: "default", title: SITE_NAME },

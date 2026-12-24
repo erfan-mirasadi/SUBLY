@@ -32,11 +32,11 @@ export default async function AllProductsPage() {
       <div className="mx-auto max-w-[1240px] px-4 md:px-10 md:pb-10 lg:px-15 xl:max-w-[1400px]">
         {highlighted.map((category) => (
           <div key={category.id}>
-            <Heading title={category.title} />
+            <Heading tag={category.title} title={category.title} />
             <ProductSwiper products={category.products} />
           </div>
         ))}
-        <Heading title="تمام محصولات" />
+        <Heading tag="بهترین های مارکت" title="تمام محصولات" />
         <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {products.map((product) => (
             <ProductCard key={product.id} item={product} />

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Button from "../../Button";
 import Heading from "../../ui/Heading";
-import { formatNumber } from "@/src/lib/format";
+import { formatNumber, formatToman } from "@/src/lib/format";
 
 export default function HeroProductCarousel({ products }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -17,7 +17,6 @@ export default function HeroProductCarousel({ products }) {
   }, [products.length]);
 
   const current = products[currentIndex];
-  const price = current.priceFrom ?? current.estimateFrom;
   // Only the visible cover and its neighbours are downloaded; the rest wait for their turn.
   const isNearby = (index) => {
     const distance = Math.abs(index - currentIndex);
@@ -41,21 +40,30 @@ export default function HeroProductCarousel({ products }) {
       ))}
       <div className="absolute inset-0 bg-black/70" />
 
-      <div className="relative flex h-full flex-col items-center justify-between px-6 pt-8 pb-16 text-center">
-        <Heading title={current.name} tag={current.caption} className="font-extrabold opacity-80 md:scale-145" />
+      <div className="relative flex h-full flex-col items-center justify-between px-6 pt-2 pb-12 text-center">
+        <Heading title={current.name} tag={current.caption} className="font-extrabold opacity-80" />
 
-        <div className="flex flex-col items-center gap-5">
-          <div className="rounded-2xl border border-white/10 p-3 text-base shadow-md backdrop-blur-xs md:text-xl lg:text-2xl">
-            {price ? (
+        <div className="flex flex-col items-center gap-3">
+          <div
+            className={`rounded-2xl border p-2.5 text-base shadow-md backdrop-blur-xs md:text-xl ${
+              current.isUnavailable
+                ? "border-red-500/30 bg-red-500/10 font-bold text-red-400"
+                : "border-white/10"
+            }`}
+          >
+            {current.price ? (
               <>
-                <p className="mb-1 text-xs opacity-60 md:text-sm">
-                  {current.priceFrom ? "شروع قیمت از" : "شروع قیمت حدود"}
-                </p>
+                <p className="mb-1 text-xs opacity-60">شروع قیمت از</p>
                 <p>
-                  <span className="font-extrabold opacity-80">{formatNumber(price)}</span>{" "}
-                  <span className="text-xs opacity-65 md:text-sm">تومان</span>
+                  <span className="font-extrabold opacity-80">{formatNumber(current.price)}</span>{" "}
+                  <span className="text-xs opacity-65">تومان</span>
                 </p>
+                {current.oldPrice && (
+                  <s className="block text-xs opacity-60">{formatToman(current.oldPrice)}</s>
+                )}
               </>
+            ) : current.isUnavailable ? (
+              "ناموجود"
             ) : (
               "استعلام قیمت"
             )}
@@ -64,7 +72,7 @@ export default function HeroProductCarousel({ products }) {
         </div>
       </div>
 
-      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2">
+      <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2">
         {products.map((product, index) => (
           <button
             key={product.id}
@@ -75,7 +83,7 @@ export default function HeroProductCarousel({ products }) {
             className="group cursor-pointer p-2"
           >
             <span
-              className={`block h-3 w-3 rounded-full transition-all duration-300 ${
+              className={`block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                 index === currentIndex ? "bg-white" : "bg-white/50 group-hover:bg-white/80"
               }`}
             />

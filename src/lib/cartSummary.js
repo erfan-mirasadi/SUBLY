@@ -14,6 +14,12 @@ export function cartTotal(items, prices) {
   return items.every(({ id }) => prices[id].price) ? { price: total } : { estimate: total };
 }
 
+export const cartDiscount = (items, prices) =>
+  items.reduce((sum, { id, quantity }) => {
+    const { price, estimate, oldPrice } = prices[id];
+    return oldPrice ? sum + (oldPrice - (price ?? estimate)) * quantity : sum;
+  }, 0);
+
 export function cartMessage(items, prices) {
   return [
     "سلام، از سایت سابلی این اشتراک‌ها را می‌خواهم:",

@@ -32,7 +32,7 @@ const ProductCard = ({ item, index = 0 }) => {
         className="relative z-2 flex flex-col min-h-[352px] p-[38px] pointer-events-none"
         style={{ transform: "scaleX(-1)" }}
       >
-        <h3 className="text-[32px] leading-normal mb-5">{item.name}</h3>
+        <h3 className="text-[32px] leading-normal mb-5">{item.title.replace(/\(.*?\)/, "")}</h3>
         <p className="font-light text-[14px] leading-6 md:text-base mb-6 text-[#ADA8C3] font-vazirmatn">
           {item.caption}
         </p>

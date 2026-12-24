@@ -6,7 +6,7 @@ import { IoCloseCircle } from "react-icons/io5";
 import { MdOutlineShoppingCart, MdShoppingCart } from "react-icons/md";
 import Button from "../Button";
 import { priceLabel } from "@/src/lib/cartSummary";
-import { formatPeriod, toPersianNumbers } from "@/src/lib/format";
+import { formatPeriod, formatToman, toPersianNumbers } from "@/src/lib/format";
 import { useCart } from "./cartStore";
 import QuantityControl from "./QuantityControl";
 
@@ -87,6 +87,11 @@ export default function Cart({ prices }) {
                       <p className="truncate text-xs text-gray-400">
                         {item.model}، {formatPeriod(item.months)}
                       </p>
+                      {prices[item.id]?.oldPrice && (
+                        <s className="mt-1 block text-xs text-gray-400">
+                          {formatToman(prices[item.id].oldPrice)}
+                        </s>
+                      )}
                       <p className="mt-1 text-sm">{priceLabel(prices[item.id])}</p>
                     </div>
                     <QuantityControl item={item} />

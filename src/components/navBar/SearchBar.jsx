@@ -41,7 +41,7 @@ export default function SearchBar({ items }) {
               value={term}
               onChange={(event) => setTerm(event.target.value)}
               aria-label="نام محصول"
-              placeholder="نام محصول، مثلا اسپاتیفای"
+              placeholder="جستجو بر اساس عنوان..."
               className="w-full rounded-xl border border-[#252134] bg-[#15131D] p-3 text-base outline-none focus:border-[#6b5fa8]"
             />
             <button type="button" onClick={close} aria-label="بستن" className="cursor-pointer">
@@ -50,7 +50,7 @@ export default function SearchBar({ items }) {
           </div>
           {results.length === 0 ? (
             <p className="p-4 text-center text-sm text-[#ADA8C3]">
-              محصولی با این نام پیدا نشد. از{" "}
+              محصول مورد نظر یافت نشد. از{" "}
               <Link href="/support" onClick={close} className="underline">
                 پشتیبانی
               </Link>{" "}

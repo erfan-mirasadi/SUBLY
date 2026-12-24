@@ -7,7 +7,7 @@ import HeroBackground from "./HeroBackground";
 import CompanyLogos from "./CompanyLogos";
 import Section from "../../section/Section";
 
-function Hero({ products }) {
+function Hero({ products, discounted }) {
   const parallaxRef = useRef(null);
 
   return (
@@ -24,7 +24,7 @@ function Hero({ products }) {
       >
         <HeroContent />
 
-        <HeroImage products={products} />
+        <HeroImage products={products} discounted={discounted} />
 
         <HeroBackground parallaxRef={parallaxRef} />
 

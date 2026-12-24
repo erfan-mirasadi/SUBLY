@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaClock } from "react-icons/fa";
 import Breadcrumbs from "@/src/components/Breadcrumbs";
 import TelegramLink from "@/src/components/TelegramLink";
@@ -46,15 +47,49 @@ export default function SupportPage() {
     <Section className="overflow-hidden" customPaddings>
       <Breadcrumbs items={[{ title: "پشتیبانی", url: "/support" }]} />
       <div className="mx-auto max-w-4xl px-5 py-10 font-vazirmatn md:px-10">
-        <h1 className="mb-8 text-3xl font-extrabold">پشتیبانی سابلی</h1>
+        <div className="rounded-2xl bg-[#0F0E18]/60 p-6 shadow-lg md:p-8">
+          <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-3xl font-extrabold">پشتیبانی سابلی</h1>
+            <p className="flex items-center gap-2 text-sm opacity-80">
+              <FaClock aria-hidden /> ساعت کاری: ۰۸:۰۰ - ۲۰:۰۰ (هر روز)
+            </p>
+          </header>
 
-        <div className="grid gap-6 rounded-2xl border border-white/10 bg-[#0F0E18]/60 p-6 md:grid-cols-2 md:p-8">
-          <p className="flex items-center gap-3 text-sm text-[#ADA8C3]">
-            <FaClock aria-hidden /> هر روز، ساعت ۸ تا ۲۰
-          </p>
-          <div>
-            <h2 className="mb-3 text-sm text-[#ADA8C3]">پیام مستقیم</h2>
-            <TelegramLink slug="general" message="سلام، از سایت سابلی پیام می‌دهم." />
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            <div className="space-y-6">
+              <p className="text-lg text-[#D6D4E0]">
+                تیم پشتیبانی ما همیشه در دسترس است تا به شما کمک کند. از طریق تلگرام می‌توانید با ما
+                تماس بگیرید.
+              </p>
+              <TelegramLink slug="general" message="سلام، از سایت سابلی پیام می‌دهم." />
+            </div>
+
+            <div className="rounded-xl bg-white/5 p-6 text-center">
+              <h2 className="mb-3 text-2xl font-bold">ما اینجاییم تا کمک کنیم</h2>
+              <p className="mb-6 opacity-75">
+                پاسخ سریع، راه‌حل‌های عملی و همراهی تا حل کامل مشکل شما.
+              </p>
+              <div className="space-y-3">
+                <div className="rounded-lg bg-gradient-to-r from-pink-500/20 to-violet-500/20 p-4">
+                  <strong className="block">پشتیبانی</strong>
+                  <span className="opacity-70">
+                    تیم ما در بازه اعلام شده فعال است اما همیشه تلاش می‌کنیم سریع پاسخ دهیم.
+                  </span>
+                </div>
+                <div className="rounded-lg bg-gradient-to-r from-green-500/10 to-blue-500/10 p-4">
+                  <strong className="block">پاسخ از طریق پیام‌رسان</strong>
+                  <span className="opacity-70">
+                    در تلگرام می‌توانید تصاویر و اسکرین‌شات ارسال کنید.
+                  </span>
+                </div>
+              </div>
+              <Link
+                href="/"
+                className="mt-6 inline-block rounded-lg bg-white/10 px-4 py-2 hover:bg-white/20"
+              >
+                بازگشت به صفحه اصلی
+              </Link>
+            </div>
           </div>
         </div>
 

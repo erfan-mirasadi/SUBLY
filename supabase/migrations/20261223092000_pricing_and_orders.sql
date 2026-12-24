@@ -109,11 +109,13 @@ select
   round(o.tax) as tax_toman,
   round(cost.fee) as fee_toman,
   round(cost.total) as cost_toman,
-  sell.markup_pct,
+  list.markup_pct,
   sell.price as selling_price,
   sell.price - round(cost.total) as profit_toman,
   round((sell.price - cost.total) * 100 / cost.total, 1) as profit_pct,
-  pl.status = 'available' and sell.price is not null and coalesce(o.is_fresh, false) as is_sellable
+  pl.status = 'available' and sell.price is not null and coalesce(o.is_fresh, false) as is_sellable,
+  list.price as list_price,
+  discount.toman as discount_toman
 from public.product_plans pl
 join public.product_entry e on e.id = pl.product_entry_id
 join public.product p on p.id = e.product_id
@@ -146,7 +148,16 @@ left join lateral (
       ) * s.rounding_toman
     ) as price
   from (select coalesce(pl.markup_pct, p.markup_pct, s.markup_pct) as markup_pct) m
-) sell on true;
+) list on true
+cross join lateral (
+  -- As on the old site, only an "outlet" plan is discounted, and discount_price is the amount that comes off.
+  select case when pl.state = 'outlet' then round(pl.discount_price::double precision::numeric) end as toman
+) discount
+cross join lateral (
+  select list.price - case
+    when discount.toman > 0 and discount.toman < list.price then discount.toman else 0
+  end as price
+) sell;
 
 -- Orders ------------------------------------------------------------------------------------
 
