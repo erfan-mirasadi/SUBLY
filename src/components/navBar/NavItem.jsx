@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export const navItemClass =
-  "group/item relative block cursor-pointer px-6 py-2 font-vazirmatn text-2xl font-bold text-white/70 transition-colors duration-300 select-none hover:text-white md:px-3 md:text-xs xl:px-6";
+  "group/item relative block cursor-pointer px-6 py-2 font-vazirmatn text-2xl font-bold text-white/90 transition-colors duration-300 select-none hover:text-white md:px-3 md:text-xs xl:px-6";
 
 export default function NavItem({ item, onClick }) {
   const isActive = usePathname() === item.url;

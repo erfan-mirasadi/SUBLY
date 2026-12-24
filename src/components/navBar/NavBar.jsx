@@ -3,6 +3,7 @@ import Image from "next/image";
 import Cart from "../cart/Cart";
 import DropdownNavigator from "./DropdownNavigator";
 import Menu from "./Menu";
+import NavGlass from "./NavGlass";
 import NavItem from "./NavItem";
 import SearchBar from "./SearchBar";
 import { getCatalog, getPlanPrices } from "@/src/lib/catalog";
@@ -21,7 +22,8 @@ export default async function NavBar() {
   );
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-[#252134] bg-[#0E0C15]/90 backdrop-blur-xs">
+    <header className="fixed top-0 left-0 z-50 w-full">
+      <NavGlass />
       <div className="relative mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 lg:px-8 xl:px-10">
         <Menu items={items} />
         <Link href="/" className="flex shrink-0 scale-210 items-center md:max-lg:origin-right">

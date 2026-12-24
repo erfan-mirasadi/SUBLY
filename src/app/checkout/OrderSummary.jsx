@@ -1,6 +1,6 @@
-import { FiCreditCard } from "react-icons/fi";
 import TelegramButton from "@/src/components/TelegramButton";
-import { cartDiscount, cartMessage, cartTotal, priceLabel } from "@/src/lib/cartSummary";
+import AnimatedPrice from "@/src/components/ui/AnimatedPrice";
+import { cartDiscount, cartMessage, cartTotal } from "@/src/lib/cartSummary";
 import { formatNumber, formatToman } from "@/src/lib/format";
 
 export default function OrderSummary({ items, prices }) {
@@ -8,39 +8,46 @@ export default function OrderSummary({ items, prices }) {
   const total = cartTotal(items, prices);
   const amount = total.price ?? total.estimate;
   const discount = amount && cartDiscount(items, prices);
+  const rows = [
+    ["تعداد", `${formatNumber(count)} اشتراک`],
+    ...(discount > 0
+      ? [
+          ["قیمت کل", formatToman(amount + discount)],
+          ["تخفیف", formatToman(discount)],
+        ]
+      : []),
+  ];
 
   return (
     <>
-      <h2 className="mb-6 flex items-center gap-4 text-2xl font-bold">
-        خلاصه سفارش
-        <FiCreditCard aria-hidden className="text-green-400" />
-      </h2>
-      <dl className="mb-6">
-        <div className="flex items-center justify-between border-b border-gray-600 py-3">
-          <dt className="text-gray-400">تعداد</dt>
-          <dd>{formatNumber(count)} اشتراک</dd>
-        </div>
-        {discount > 0 && (
-          <>
-            <div className="flex items-center justify-between border-b border-gray-600 py-3">
-              <dt className="text-gray-400">قیمت کل</dt>
-              <dd>{formatToman(amount + discount)}</dd>
-            </div>
-            <div className="flex items-center justify-between border-b border-gray-600 py-3">
-              <dt className="text-gray-400">تخفیف</dt>
-              <dd className="text-red-400">{formatToman(discount)}</dd>
-            </div>
-          </>
-        )}
-        <div className="mt-4 rounded-lg bg-gradient-to-r from-green-900/30 to-blue-900/30 p-4">
-          <dt className="mb-1 text-sm text-gray-300">جمع سفارش</dt>
-          <dd className="text-xl font-bold text-green-400">{priceLabel(total)}</dd>
+      <h2 className="mb-5 text-xl font-bold">خلاصه سفارش</h2>
+      <dl>
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-center justify-between py-2 text-sm">
+            <dt className="text-[#ADA8C3]">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+        <div className="mt-4 mb-8 border-t border-white/10 pt-8 text-center">
+          <dt className="text-sm text-[#ADA8C3]">جمع سفارش{total.estimate && "، حدود"}</dt>
+          <dd className="mt-3">
+            {amount ? (
+              <>
+                <span className="block text-4xl leading-none font-bold sm:text-5xl lg:text-4xl">
+                  <AnimatedPrice value={amount} />
+                </span>
+                <span className="mt-3 block text-[#ADA8C3]">تومان</span>
+              </>
+            ) : (
+              <span className="text-2xl font-bold">نیاز به استعلام</span>
+            )}
+          </dd>
         </div>
       </dl>
       <TelegramButton slug="general" message={cartMessage(items, prices)}>
         استعلام قیمت در تلگرام
       </TelegramButton>
-      <p className="mt-4 text-center text-xs leading-6 text-gray-400">
+      <p className="mt-4 text-center text-xs leading-6 text-[#ADA8C3]">
         فهرست سفارش در پیام تلگرام آماده است. مبلغ نهایی و راه پرداخت را همان‌جا به شما می‌گوییم و الان
         پولی کم نمی‌شود.
       </p>

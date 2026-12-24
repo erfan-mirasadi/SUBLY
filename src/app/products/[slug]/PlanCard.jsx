@@ -1,7 +1,6 @@
-import { useState } from "react";
-import CountUp from "react-countup";
 import { FaCheckCircle } from "react-icons/fa";
 import AddToCartButton from "@/src/components/cart/AddToCartButton";
+import AnimatedPrice from "@/src/components/ui/AnimatedPrice";
 import {
   formatDate,
   formatNumber,
@@ -20,8 +19,6 @@ const titleColors = [
 
 export default function PlanCard({ plan, product, index }) {
   const price = plan.price ?? plan.estimate;
-  // CountUp only animates while its start stays the same; preserveValue then counts from the last price.
-  const [firstPrice] = useState(price);
 
   return (
     <article
@@ -40,14 +37,7 @@ export default function PlanCard({ plan, product, index }) {
             )}
             {plan.estimate && <p className="mb-2 text-sm text-gray-400">حدود</p>}
             <p className="text-[min(4.5rem,17cqw)] leading-none font-bold">
-              <CountUp
-                start={firstPrice}
-                end={price}
-                duration={1}
-                useEasing={false}
-                preserveValue
-                formattingFn={formatNumber}
-              />
+              <AnimatedPrice value={price} />
             </p>
             <p className="mt-2 rounded-md bg-gradient-to-r from-purple-900/5 via-blue-900/5 p-2 text-base text-gray-400 shadow-xl shadow-gray-700/10 md:text-[1.2rem]">
               تومان، {formatPeriod(plan.months)}

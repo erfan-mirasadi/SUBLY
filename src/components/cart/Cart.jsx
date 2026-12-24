@@ -25,11 +25,7 @@ export default function Cart({ prices }) {
         aria-label={`سبد خرید، ${toPersianNumbers(count)} مورد`}
         className="relative cursor-pointer p-2"
       >
-        <Icon
-          className={`h-6 w-6 transition-colors duration-300 ${
-            count ? "text-white" : "text-gray-500 hover:text-white"
-          }`}
-        />
+        <Icon className="h-6 w-6" />
         {count > 0 && (
           <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-400 font-vazirmatn text-xs font-bold text-white">
             {toPersianNumbers(count)}

@@ -22,7 +22,7 @@ export default function SearchBar({ items }) {
         type="button"
         onClick={() => dialog.current.showModal()}
         aria-label="جستجو"
-        className="cursor-pointer p-2 text-gray-500 transition-colors duration-300 hover:text-white"
+        className="cursor-pointer p-2 text-white/90 transition-colors duration-300 hover:text-white"
       >
         <BsSearch className="h-5 w-5" />
       </button>
