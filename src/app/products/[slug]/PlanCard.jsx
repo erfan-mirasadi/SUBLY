@@ -57,6 +57,7 @@ export default function PlanCard({ plan, product, index, hidden }) {
               >
                 {formatOfficialPrice(official.price, official.currency)}
               </a>
+              {official.includesTax && "، با احتساب مالیات"}
               {official.taxPct > 0 && (
                 <span className="block">
                   + {formatNumber(official.taxPct)}٪ مالیات (

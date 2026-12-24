@@ -31,6 +31,8 @@ function toPlan(plan, entry, options) {
       .map((option) => ({
         price: option.price,
         taxPct: option.tax_pct,
+        // Only said when the source says so. No tax on record can also mean that nobody knows.
+        includesTax: /tax included/i.test(option.note),
         currency: option.currency,
         url: option.source_url,
         verifiedAt: option.verified_at,
@@ -56,7 +58,7 @@ async function loadCatalog() {
     rows(
       db
         .from("plan_purchase_options")
-        .select("plan_id, price, tax_pct, currency, source_url, verified_at")
+        .select("plan_id, price, tax_pct, currency, source_url, verified_at, note")
         .order("currency", { ascending: false })
     ),
     rows(db.from("category").select("*").order("id")),
