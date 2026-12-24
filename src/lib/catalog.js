@@ -25,7 +25,6 @@ function toPlan(plan, entry, options) {
     status: plan.status === "available" && !plan.is_sellable ? "inquiry" : plan.status,
     price: plan.is_sellable ? plan.selling_price : null,
     estimate: plan.status === "inquiry" && plan.rate_is_fresh ? plan.selling_price : null,
-    needsTurkishAccount: plan.currency === "TRY",
     officialPrices: options
       .filter((option) => option.plan_id === plan.plan_id)
       .map((option) => ({

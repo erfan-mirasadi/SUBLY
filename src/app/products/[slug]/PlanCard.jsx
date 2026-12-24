@@ -30,9 +30,6 @@ export default function PlanCard({ plan, product, index, hidden }) {
               {formatNumber(plan.price ?? plan.estimate)}
             </p>
             <p className="mt-2 text-sm text-[#ADA8C3]">تومان، {formatPeriod(plan.months)}</p>
-            {plan.needsTurkishAccount && (
-              <p className="mt-1 text-xs text-[#C4B5FD]">فقط برای حساب ثبت‌شده در ترکیه</p>
-            )}
             {plan.estimate && (
               <p className="mt-1 text-xs text-[#C4B5FD]">قیمت نهایی پس از استعلام</p>
             )}
