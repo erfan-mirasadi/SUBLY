@@ -55,8 +55,16 @@ export default function PlanCard({ plan, product, index, hidden }) {
                 rel="noopener noreferrer nofollow"
                 className="underline underline-offset-4 hover:text-white"
               >
-                {formatOfficialPrice(official)}
+                {formatOfficialPrice(official.price, official.currency)}
               </a>
+              {official.taxPct > 0 && (
+                <span className="block">
+                  + {formatNumber(official.taxPct)}٪ مالیات (
+                  {formatOfficialPrice((official.price * official.taxPct) / 100, official.currency)})،
+                  جمع{" "}
+                  {formatOfficialPrice((official.price * (100 + official.taxPct)) / 100, official.currency)}
+                </span>
+              )}
             </dd>
           ))}
         </dl>

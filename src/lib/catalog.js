@@ -3,6 +3,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import db from "./db";
 import { shortTitle, toLines } from "./format";
+import { refreshRatesIfStale } from "./rates";
 
 export const CATALOG_TAG = "catalog";
 
@@ -29,6 +30,7 @@ function toPlan(plan, entry, options) {
       .filter((option) => option.plan_id === plan.plan_id)
       .map((option) => ({
         price: option.price,
+        taxPct: option.tax_pct,
         currency: option.currency,
         url: option.source_url,
         verifiedAt: option.verified_at,
@@ -39,6 +41,9 @@ function toPlan(plan, entry, options) {
 const lowest = (prices) => (prices.length ? Math.min(...prices) : null);
 
 async function loadCatalog() {
+  // First, so a page is never rebuilt with a rate that is about to be replaced.
+  await refreshRatesIfStale();
+
   const [products, plans, options, categories, companies] = await Promise.all([
     rows(
       db
@@ -51,7 +56,7 @@ async function loadCatalog() {
     rows(
       db
         .from("plan_purchase_options")
-        .select("plan_id, price, currency, source_url, verified_at")
+        .select("plan_id, price, tax_pct, currency, source_url, verified_at")
         .order("currency", { ascending: false })
     ),
     rows(db.from("category").select("*").order("id")),

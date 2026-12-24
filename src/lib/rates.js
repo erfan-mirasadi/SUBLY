@@ -1,5 +1,4 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
 import db from "./db";
 import { pickRate, readTgjuQuote } from "./rateRules";
 
@@ -81,7 +80,7 @@ export async function refreshRates() {
 export async function refreshRatesIfStale() {
   // A preview may move prices in the staging database, never the live ones.
   const usesLiveDatabase = process.env.NEXT_PUBLIC_SUPABASE_URL.includes(LIVE_PROJECT);
-  if (process.env.VERCEL_ENV === "preview" && usesLiveDatabase) return false;
+  if (process.env.VERCEL_ENV === "preview" && usesLiveDatabase) return;
 
   try {
     const { data, error } = await db.from("currencies").select("checked_at, last_error_at");
@@ -92,15 +91,7 @@ export async function refreshRatesIfStale() {
       return Date.now() - lastTry > REFRESH_AFTER_MS;
     });
     if (isStale) await refreshRates();
-    return isStale;
   } catch (error) {
     console.error("Exchange rate refresh failed:", error.message);
-    return false;
   }
 }
-
-// Static pages may only make uncached requests inside a cached function, which also limits
-// visitors to one check every five minutes.
-export const refreshRatesInBackground = unstable_cache(refreshRatesIfStale, ["rate-refresh"], {
-  revalidate: 300,
-});

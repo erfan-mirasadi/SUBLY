@@ -1,11 +1,9 @@
 import "./globals.css";
-import { after } from "next/server";
 import { Space_Grotesk, Vazirmatn } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Footer from "../components/Footer";
 import JsonLd from "../components/JsonLd";
 import NavBar from "../components/navBar/NavBar";
-import { refreshRatesInBackground } from "../lib/rates";
 import { SITE_NAME, SITE_URL } from "../lib/site";
 
 const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-vazir" });
@@ -35,13 +33,11 @@ export const metadata = {
 
 export const viewport = { themeColor: "#0e0c15" };
 
-// Pages are regenerated at most every five minutes, and that is also when a rate older than half
-// an hour gets refreshed. No visitor waits for it, and it needs no paid cron job.
+// Pages are rebuilt in the background at most every five minutes, and that is also when rates are
+// checked, so it needs no paid cron job.
 export const revalidate = 300;
 
 export default function RootLayout({ children }) {
-  after(refreshRatesInBackground);
-
   return (
     <html dir="rtl" lang="fa" className={`${vazirmatn.variable} ${spaceGrotesk.variable}`}>
       <body className="flex min-h-screen flex-col">

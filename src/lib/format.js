@@ -9,7 +9,7 @@ export const formatToman = (value) => `${formatNumber(value)} تومان`;
 export const formatDate = (value) => persianDate.format(new Date(value));
 
 const currencyNames = { USD: "دلار", TRY: "لیر ترکیه" };
-export const formatOfficialPrice = ({ price, currency }) =>
+export const formatOfficialPrice = (price, currency) =>
   `${formatNumber(price)} ${currencyNames[currency]}`;
 
 export const formatPeriod = (months) =>
