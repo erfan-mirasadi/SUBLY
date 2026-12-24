@@ -7,8 +7,10 @@ export const metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const products = await getFeaturedProducts();
+  // Reaches up behind the navbar. Clipping any lower hides over half of the hero's circles, and the
+  // parallax library then stops following the mouse.
   return (
-    <div className="overflow-hidden">
+    <div className="-mt-[4.75rem] overflow-hidden pt-[4.75rem] lg:-mt-[5.25rem] lg:pt-[5.25rem]">
       <Hero products={products} />
       <Products products={products} />
       <RoadMap products={products} />
