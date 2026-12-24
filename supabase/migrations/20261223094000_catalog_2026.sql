@@ -419,3 +419,9 @@ from plans
 join entries e on e.id = plans.product_entry_id
 join public.product p on p.id = e.product_id
 join new_options o on o.slug = p.slug and o.model = e.model and o.months = plans.months;
+
+-- iCloud+ now comes with Apple TV, so the shop does not sell it on its own.
+update public.product_plans pl set status = 'unavailable'
+from public.product_entry e
+join public.product p on p.id = e.product_id
+where e.id = pl.product_entry_id and p.slug = 'appletvplus' and pl.months is not null;

@@ -46,7 +46,7 @@ export default function PlanCard({ plan, product, index }) {
           </>
         ) : (
           <p className="text-2xl font-bold">
-            {plan.status === "unavailable" ? "موقتا ناموجود" : "استعلام قیمت"}
+            {plan.status === "unavailable" ? "ناموجود" : "استعلام قیمت"}
           </p>
         )}
       </div>
