@@ -2,10 +2,8 @@ import { notFound } from "next/navigation";
 import CollectionPage from "@/src/components/catalog/CollectionPage";
 import { getCatalog } from "@/src/lib/catalog";
 
-export async function generateStaticParams() {
-  const { categories } = await getCatalog();
-  return categories.map(({ slug }) => ({ slug }));
-}
+// Built on the first visit instead of at deploy time, see expireTime in next.config.mjs.
+export const generateStaticParams = () => [];
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

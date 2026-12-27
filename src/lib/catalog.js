@@ -6,6 +6,7 @@ import { shortTitle, toLines } from "./format";
 import { refreshRatesIfStale } from "./rates";
 
 export const CATALOG_TAG = "catalog";
+const MAX_CATALOG_AGE_MS = 60 * 60 * 1000;
 
 async function rows(query) {
   const { data, error } = await query;
@@ -66,6 +67,7 @@ async function loadCatalog() {
   ]);
 
   return {
+    loadedAt: Date.now(),
     categories,
     companies,
     products: products.map((product) => {
@@ -99,10 +101,17 @@ async function loadCatalog() {
   };
 }
 
+const getCachedCatalog = unstable_cache(loadCatalog, ["catalog"], {
+  revalidate: 300,
+  tags: [CATALOG_TAG],
+});
+
 // Shared across visitors by the data cache, and across one render by React.
-export const getCatalog = cache(
-  unstable_cache(loadCatalog, ["catalog"], { revalidate: 300, tags: [CATALOG_TAG] })
-);
+export const getCatalog = cache(async () => {
+  const catalog = await getCachedCatalog();
+  // The cache hands out its old copy once before renewing it, and after a quiet night that is too old.
+  return Date.now() - catalog.loadedAt < MAX_CATALOG_AGE_MS ? catalog : loadCatalog();
+});
 
 export async function getProduct(slug) {
   const { products } = await getCatalog();

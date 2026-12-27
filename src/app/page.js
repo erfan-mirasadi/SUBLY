@@ -3,6 +3,8 @@ import RoadMap from "../components/home/roadmap/RoadMap";
 import Products from "../components/products/Products";
 import { getCatalog, getFeaturedProducts, getSliderProducts } from "../lib/catalog";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {

@@ -10,10 +10,8 @@ import PlanNotes from "./PlanNotes";
 import PriceSection from "./PriceSection";
 import RelatedProducts from "./RelatedProducts";
 
-export async function generateStaticParams() {
-  const { products } = await getCatalog();
-  return products.map(({ slug }) => ({ slug }));
-}
+// Built on the first visit instead of at deploy time, see expireTime in next.config.mjs.
+export const generateStaticParams = () => [];
 
 const describe = (product) => {
   const models = [...new Set(product.plans.map((plan) => plan.model))];

@@ -4,6 +4,8 @@ import Heading from "@/src/components/ui/Heading";
 import { getPlanPrices } from "@/src/lib/catalog";
 import Checkout from "./Checkout";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title: "تسویه حساب", robots: { index: false } };
 
 export default async function CheckoutPage() {

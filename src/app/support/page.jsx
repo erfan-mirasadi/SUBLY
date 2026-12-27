@@ -4,6 +4,8 @@ import Breadcrumbs from "@/src/components/Breadcrumbs";
 import TelegramLink from "@/src/components/TelegramLink";
 import Section from "@/src/components/section/Section";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "پشتیبانی و تماس",
   description: "تماس با پشتیبانی سابلی در تلگرام و پاسخ پرسش‌های رایج درباره خرید اشتراک.",

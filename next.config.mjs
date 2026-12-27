@@ -2,9 +2,19 @@ import withPWA from "@ducanh2912/next-pwa";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // A page nobody opened for an hour is rebuilt before it is shown, so a quiet page cannot greet
-  // its next visitor with a price from an expired exchange rate.
+  // A page nobody opened for an hour is rebuilt before it is shown. Vercel only does that when the
+  // page has no copy from the last deploy, otherwise it shows that copy with its old prices. So none
+  // is made: [slug] pages are built on their first visit, and every other page is dynamic.
   expireTime: 3600,
+  // Keeps the dynamic pages just as fast, with the same limits. Checkout always asks for new prices.
+  headers: async () => [
+    {
+      source: "/:page(products|category|company|support)?",
+      headers: [
+        { key: "Vercel-CDN-Cache-Control", value: "max-age=300, stale-while-revalidate=3300" },
+      ],
+    },
+  ],
   // Vercel's free image quota runs out within a month, and then pictures stop loading. The files in
   // public/ are already small WebP copies, and the admin panel shrinks new uploads the same way.
   images: { unoptimized: true },

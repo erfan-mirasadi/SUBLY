@@ -8,6 +8,8 @@ import ProductCard from "./ProductCard";
 
 const SWIPER_CATEGORIES = ["ai", "movies"];
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "همه محصولات",
   description:
