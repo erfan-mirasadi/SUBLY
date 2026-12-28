@@ -24,8 +24,7 @@ export default async function Footer() {
         <div className="md:col-span-2">
           <p className="mb-3 text-lg font-bold">سابلی</p>
           <p className="mb-5 max-w-sm text-sm leading-7 text-[#ADA8C3]">
-            خرید اشتراک سرویس‌های محبوب دنیا روی حساب شخصی خودتان، با قیمت تومانی شفاف و بدون نیاز
-            به دادن رمز عبور.
+            خرید اشتراک سرویس‌های محبوب دنیا روی حساب شخصی خودتان، با قیمت تومانی شفاف.
           </p>
           <div className="max-w-xs">
             <TelegramLink message="سلام، از سایت سابلی پیام می‌دهم." />
